@@ -69,7 +69,7 @@
   };
   # Enable Firefox
   programs.firefox.enable = true;
-
+  
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -82,7 +82,12 @@
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     git
     efibootmgr
+    yazi
+    udiskie
   ];
+
+  services.udisks2.enable = true;
+  # automount usb drives
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
