@@ -19,3 +19,14 @@ rebuild system by using * cd /Path/to/flake/folder * followed by *sudo nixos-reb
 
 ## Encoutered a problem where grub is not accessible on firmware settings
 fixed by installing efibootmgr (to be able to see if the entry exists without having to reboot) and running the command *sudo nixos-rebuild switch --install-bootloader --flake .*
+
+## Roadmap
+1. Installing hyprland
+2. Setting up home manager the standalone way
+3. go off the rails
+
+
+## Hyprland
+ 
+Hyprland was added and successfully configured
+to access it use *Hyprland* command
