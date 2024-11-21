@@ -46,7 +46,7 @@
 
   # Temporary -> to be moved into the file used to configure graphics
   hardware = {
-    graphics.enable = true;
+    opengl.enable = true;
 
     # needed if the computer use a nvidia dGPU
     nvidia.modesetting.enable = true;

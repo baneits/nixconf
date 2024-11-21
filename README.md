@@ -37,3 +37,5 @@ solved by enabling udisks2 daemon, installing udiskie and adding *udiskie &* to 
 Hyprland was added and successfully configured
 to access it use *Hyprland* command
 
+## Configure the Nvidia GPU
+see the nvidia.nix file (config done for offload mode)
