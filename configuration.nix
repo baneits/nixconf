@@ -19,6 +19,7 @@
     efiSupport = true;
     devices = [ "nodev" ];
   };
+
   # Fixing time discrepancy between nixos and windows
   time.hardwareClockInLocalTime = true;
 

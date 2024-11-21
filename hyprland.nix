@@ -25,6 +25,9 @@
   
     # the app launcher
     pkgs.rofi-wayland
+
+    # network manager
+    pkgs. networkmanagerapplet
   ];
   
   # The portal application
