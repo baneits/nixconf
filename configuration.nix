@@ -84,11 +84,7 @@
     git
     efibootmgr
     udiskie
-    obsidian
-    # Yazi suite
-    yazi
-    poppler # PDF Preview for yazi
-    zathura # PDF viewer
+    home-manager
   ];
   
   fonts.packages = with pkgs; [
