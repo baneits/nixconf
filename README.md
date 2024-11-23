@@ -39,3 +39,6 @@ to access it use *Hyprland* command
 
 ## Configure the Nvidia GPU
 see the nvidia.nix file (config done for offload mode)
+
+## Home-manager
+followed the [standalone installation](https://nix-community.github.io/home-manager/index.xhtml#sec-install-standalone) in the home-manager manual

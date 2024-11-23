@@ -25,9 +25,9 @@
 
     #Integrated
     intelBusId = "PCI:0:02:0";
-    # AmdBusID = "PCI:0:0:0";
+    # AmdBusId = "PCI:0:0:0";
     
     # dedicated
-    nvidiaBusID = "PCI:01:0:0";
+    nvidiaBusId = "PCI:01:0:0";
   };
 }

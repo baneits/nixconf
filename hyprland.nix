@@ -6,8 +6,18 @@
   programs.hyprland = {
     enable = true;
     xwayland.enable = true;
+    #theme = "";
   };
-  
+  # Enable lock screen for hyprland
+  programs.hyprlock.enable = true;
+
+  # Log into hyprland
+  # services.displayManager.sddm = {
+  #  enable = true;
+  #  autoNumlock = true;
+  #  wayland.enable = true;
+  #};
+
   environment.systemPackages = [
     # The bar
     pkgs.waybar
@@ -28,6 +38,9 @@
 
     # network manager
     pkgs. networkmanagerapplet
+    
+    # brightnessctl 
+    pkgs.brightnessctl
   ];
   
   # The portal application
@@ -42,13 +55,5 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     # jack.enable = true;
-  };
-
-  # Temporary -> to be moved into the file used to configure graphics
-  hardware = {
-    opengl.enable = true;
-
-    # needed if the computer use a nvidia dGPU
-    nvidia.modesetting.enable = true;
   };
 }

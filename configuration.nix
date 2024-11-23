@@ -83,8 +83,18 @@
     neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     git
     efibootmgr
-    yazi
     udiskie
+    obsidian
+    # Yazi suite
+    yazi
+    poppler # PDF Preview for yazi
+    zathura # PDF viewer
+  ];
+  
+  fonts.packages = with pkgs; [
+    nerdfonts
+    fira-code
+    fira-code-symbols
   ];
 
   services.udisks2.enable = true;
