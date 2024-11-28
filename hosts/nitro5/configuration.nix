@@ -8,8 +8,9 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      ./hyprland.nix
       ./nvidia.nix
+
+      ../common/optional/pipewire.nix
     ];
 
   # Bootloader.
@@ -24,7 +25,7 @@
   # Fixing time discrepancy between nixos and windows
   time.hardwareClockInLocalTime = true;
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "nitro5"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
@@ -67,7 +68,11 @@
     description = "Bastien D";
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [];
+    shell = pkgs.zsh;
   };
+
+  programs.zsh.enable = true;
+
   # Enable Firefox
   programs.firefox.enable = true;
   
@@ -79,13 +84,7 @@
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
-  environment.systemPackages = with pkgs; [
-    neovim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    git
-    efibootmgr
-    udiskie
-    home-manager
-  ];
+  environment.systemPackages = with pkgs; [];
   
   fonts.packages = with pkgs; [
     nerdfonts

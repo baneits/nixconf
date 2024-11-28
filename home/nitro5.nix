@@ -5,6 +5,7 @@
   imports = [
     # You can split up your configuration and import pieces of it here:
     # ./nvim.nix
+    ./features/desktop/hyprland
   ];
   
   nixpkgs = {
@@ -29,16 +30,35 @@
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   home.stateVersion = "23.11"; 
-  
+
+  # Add stuff
+  programs.neovim.enable = true;
+  programs.yazi.enable = true;
+  programs.zsh = {
+    enable = true;
+    oh-my-zsh = { 
+      enable = true;
+      theme = "steeef";
+    };
+  };
+
   home.packages = with pkgs; [
-    neovim
+    thunderbird
     neovide
     obsidian
+    vesktop
 
-    yazi
     poppler
     zathura
+
+    waybar
+    dunst
+    libnotify
+    swww
+    kitty
   ];
+
+  services.udiskie.enable = true;
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
   # plain files is through 'home.file'.
@@ -68,6 +88,15 @@
   home.sessionVariables = {
      EDITOR = "nvim";
   };
-
+  
+  # Wayland configuration
+  #wayland.windowManager.hyprland = {
+  #  # Allow home-manager to configure hyprland
+  #  enable = true;
+  #
+  #  settings = {
+  #    
+  #  };
+  #};
   
 }

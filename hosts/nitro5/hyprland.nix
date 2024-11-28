@@ -1,13 +1,15 @@
 # hyprland.nix
-{pkgs, inputs, ...}:
+{pkgs, lib, inputs, ...}:
 
 {
   # Enabling hyprland
   programs.hyprland = {
     enable = true;
+    package = inputs.hyprland.packages."${pkgs.system}".hyprland;
     xwayland.enable = true;
     #theme = "";
   };
+  
   # Enable lock screen for hyprland
   programs.hyprlock.enable = true;
 
@@ -21,7 +23,7 @@
   environment.systemPackages = [
     # The bar
     pkgs.waybar
-    # pkgs.eww # this is an alternative to waybar
+    # pkgs.eww 
 
     # notifiaction daemon
     pkgs.dunst

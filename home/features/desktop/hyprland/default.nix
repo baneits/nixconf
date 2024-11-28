@@ -1,0 +1,130 @@
+{ pkgs, config, lib, outputs, ... }:
+{
+  imports = [
+    ./../common
+    ./../common/wayland-wm
+
+    ./keybind.nix
+  ];
+  
+  xdg.portal = {
+    extraPortals = [pkgs.xdg-desktop-portal-wlr];
+    config.hyprland = {
+      default = ["wlr" "gtk"];
+    };
+  };
+ 
+  home.packages = with pkgs; [
+    grimblast
+    hyprpicker
+  ];
+
+  wayland.windowManager.hyprland = {
+    enable = true;
+    
+    # For now an almost 1:1 copy of the original Hyprland.conf
+    settings = {
+     
+      exec-once = "bash ~/.config/hypr/start.sh";
+
+      monitor = "eDP-1, 1920x1080@60.02, 0x0, 1";
+
+      env = [
+        "XCURSOR_SIZE, 24"
+	"HYRPCURSOR_SIZE, 24"
+      ];
+
+      general = {
+        gaps_in = 5;
+	gaps_out = 20;
+	border_size = 2;
+
+	"col.active_border" = "rgba(33ccffee) rgba(00ff99ee) 45deg"; 
+	"col.inactive_border" = "rgba(595959aa)";
+
+	resize_on_border = false;
+
+	allow_tearing = false;
+
+	layout = "dwindle";
+      };
+
+      decoration = {
+        rounding = 10;
+
+	active_opacity = 1.0;
+	inactive_opacity = 1.0;
+
+	blur = {
+          enabled = true;
+	  size = 3;
+	  passes = 1;
+
+	  vibrancy = 0.1696;
+	};
+      };
+
+      animations = {
+        enabled = true;
+
+	bezier = [
+	  "easeOutQuint,0.23,1,0.32,1"
+	  "easeInOutCubic,0.65,0.05,0.36,1"
+	  "linear,0,0,1,1"
+	  "almostLinear,0.5,0.5,0.75,1.0"
+	  "quick,0.15,0,0.1,1"
+        ];
+
+	animation = [
+          "global, 1, 10, default"
+	  "border, 1, 5.39, easeOutQuint"
+	  "windows, 1, 4.79, easeOutQuint"
+	  "windowsIn, 1, 4.1, easeOutQuint, popin 87%"
+	  "windowsOut, 1, 1.49, linear, popin 87%"
+	  "fadeIn, 1, 1.73, almostLinear"
+	  "fadeOut, 1, 1.49, almostLinear"
+	  "fade, 1, 3.03, quick"
+	  "layers, 1, 3.81, easeOutQuint"
+	  "layersIn, 1, 4, easeOutQuint, fade"
+          "layersOut, 1, 1.5, linear, fade"
+	  "fadeLayersIn, 1, 1.79, almostLinear"
+          "fadeLayersOut, 1, 1.39, almostLinear"
+	  "workspaces, 1, 1.94, almostLinear, fade"
+	 ];
+      };
+
+      dwindle = {
+        pseudotile = true;
+        preserve_split = true;
+      };
+
+      master = {
+          new_status = "master";
+	};
+
+	misc = {
+          force_default_wallpaper = -1;
+	  disable_hyprland_logo = false;
+	};
+
+	input = {
+          kb_layout = "fr";
+	  follow_mouse = 1;
+	  sensitivity = 0.5; # Between -1.0 and 1.0
+
+	  touchpad.natural_scroll = false;
+		};
+
+      
+      windowrulev2 = [
+        # Ignore maximize requests from apps
+        "suppressevent maximize, class:.*"
+        
+	# Fix some dragging issues with XWayland
+        "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0" 
+      ];
+      
+    };
+
+  };
+}
