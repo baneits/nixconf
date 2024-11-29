@@ -9,7 +9,8 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       ./nvidia.nix
-
+      
+      ../common/optional/mysql.nix # for DataBases lecture
       ../common/optional/pipewire.nix
     ];
 
