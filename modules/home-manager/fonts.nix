@@ -1,4 +1,4 @@
-{lib, config, ...}: 
+{lib, config, ... }: 
 let
   mkFontOption = kind: {
     name = lib.mkOption {
@@ -20,7 +20,6 @@ let
       example = "14";
     };
   };
-
   cfg = config.fontProfiles;
 in {
   options.fontProfiles = {

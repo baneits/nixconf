@@ -9,27 +9,34 @@
     hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
   };
 
-  outputs = { self, nixpkgs, home-manager,... } @ inputs:
+  outputs = { self, nixpkgs, home-manager, systems,... } @ inputs:
   let 
     inherit (self) outputs;
+    lib = nixpkgs.lib // home-manager.lib;
   in
-  {  
-   nixosModules = import ./modules/nixos;
-   homeManagerModules = import ./modules/home-manager;
-
-    nixosConfigurations.nitro5 = nixpkgs.lib.nixosSystem {
-      specialArgs = { inherit inputs outputs; };
-      modules = [./hosts/nitro5/configuration.nix];
+  {
+    inherit lib;
+    nixosModules = import ./modules/nixos;
+    homeManagerModules = import ./modules/home-manager/default.nix;
+    #homeManagerModules is used in ./home/global
+    nixosConfigurations = {
+      # Laptop
+      nitro5 = lib.nixosSystem { 
+        specialArgs = { inherit inputs outputs; };
+        modules = [./hosts/nitro5/configuration.nix];
+      };
     };
     
     # Standalone home-manager configuration entrypoint
     # Available through 'home-manager --flake .#your-username@your-hostname'
-    homeConfigurations."basti1@nitro5" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux; # Home-manager requires 'pkgs' instance
-        extraSpecialArgs = {inherit inputs outputs;};
-        # > Our main home-manager configuration file <
+    homeConfigurations = {
+      # Laptop
+      "basti1@nitro5" = lib.homeManagerConfiguration {
         modules = [./home/nitro5.nix];
-	
+        pkgs = nixpkgs.legacyPackages.x86_64-linux;
+        extraSpecialArgs = {inherit inputs outputs;};
+        
+      };	
     };
   };
 }

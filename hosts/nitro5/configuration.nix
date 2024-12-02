@@ -53,7 +53,14 @@
     LC_TELEPHONE = "fr_FR.UTF-8";
     LC_TIME = "fr_FR.UTF-8";
   };
-
+ 
+  # TODO Move into home manager
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";
+  };
+  
+  # For some reason, xwayland.enable = true; does not work when usong Home-Manager
+  programs.hyprland.xwayland.enable = true;
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "fr";
@@ -84,15 +91,8 @@
   nix.settings.experimental-features = [ "nix-command" "flakes"];
 
   # List packages installed in system profile. To search, run:
-  # $ nix search wget
   environment.systemPackages = with pkgs; [];
-  
-  fonts.packages = with pkgs; [
-    nerdfonts
-    fira-code
-    fira-code-symbols
-  ];
-
+ 
   services.udisks2.enable = true;
   # automount usb drives
 

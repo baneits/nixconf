@@ -8,20 +8,24 @@
   ];
   
   xdg.portal = {
-    extraPortals = [pkgs.xdg-desktop-portal-wlr];
+    extraPortals = [pkgs.xdg-desktop-portal-gtk];
     config.hyprland = {
       default = ["wlr" "gtk"];
     };
   };
  
   home.packages = with pkgs; [
-    grimblast
-    hyprpicker
+    grim
+    slurp
+    wl-clipboard
+    
+    networkmanagerapplet
   ];
 
   wayland.windowManager.hyprland = {
     enable = true;
-    
+    xwayland.enable = true;
+
     # For now an almost 1:1 copy of the original Hyprland.conf
     settings = {
      

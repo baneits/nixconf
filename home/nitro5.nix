@@ -1,10 +1,8 @@
 { inputs, lib, config, pkgs, ... }:
 
 {
-  # You can import other home-manager modules here
   imports = [
-    # You can split up your configuration and import pieces of it here:
-    # ./nvim.nix
+    ./global
     ./features/desktop/hyprland
   ];
   
@@ -24,10 +22,6 @@
     homeDirectory = "/home/basti1";
   };
  
-  # Enable home-manager and git
-  programs.home-manager.enable = true;
-  programs.git.enable = true;
-
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   home.stateVersion = "23.11"; 
 
@@ -46,7 +40,6 @@
     thunderbird
     neovide
     obsidian
-    vesktop
 
     poppler
     zathura
@@ -89,14 +82,5 @@
      EDITOR = "nvim";
   };
   
-  # Wayland configuration
-  #wayland.windowManager.hyprland = {
-  #  # Allow home-manager to configure hyprland
-  #  enable = true;
-  #
-  #  settings = {
-  #    
-  #  };
-  #};
   
 }

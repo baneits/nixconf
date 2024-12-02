@@ -10,16 +10,6 @@
     #theme = "";
   };
   
-  # Enable lock screen for hyprland
-  programs.hyprlock.enable = true;
-
-  # Log into hyprland
-  # services.displayManager.sddm = {
-  #  enable = true;
-  #  autoNumlock = true;
-  #  wayland.enable = true;
-  #};
-
   environment.systemPackages = [
     # The bar
     pkgs.waybar

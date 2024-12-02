@@ -70,7 +70,7 @@
       (lib.mapAttrsToList (key: n: "$mainMod ,${key},workspace,${n}") workspaces)
       ++
       # Move active window to workspace 
-      (lib.mapAttrsToList (key: n: "$mainMod SHIFT,${key},movetoworkspace,${n}") workspaces)
+      (lib.mapAttrsToList (key: n: "$mainMod SHIFT,${key},movetoworkspacesilent,${n}") workspaces)
       ++
       # Move focus
       (lib.mapAttrsToList (key: direction: "$mainMod ,${key},movefocus,${direction}") directions)

@@ -1,6 +1,6 @@
 {pkgs, config, ...}: {
   imports = [
-    #./font.nix
+    ./font.nix
     ./playerctl.nix
   ];
 
