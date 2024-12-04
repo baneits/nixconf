@@ -5,6 +5,11 @@
   outputs,
   ...
 }: {
+
+  imports = [
+    ../features/cli
+  ];
+
   nixpkgs = {
     overlays = [
       # Add overlays your own flake exports (from overlays and pkgs dir):
@@ -38,5 +43,10 @@
       experimental-features = ["nix-command" "flakes"];
       warn-dirty = false;
     };
+  };
+
+  programs = {
+    git.enable = true;
+    home-manager.enable = true;
   };
 }

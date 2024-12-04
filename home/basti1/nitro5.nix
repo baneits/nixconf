@@ -12,29 +12,18 @@
   ];
   
   home = {
-    username = "basti1";
-    homeDirectory = lib.mkDefault "/home/{$config.home.username}";
+    username = lib.mkDefault "basti1";
+    homeDirectory = lib.mkDefault "/home/${config.home.username}";
   };
- 
+
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   home.stateVersion = "23.11"; 
 
   # Add stuff
   programs.neovim.enable = true;
-  programs.yazi.enable = true;
-  programs.zsh = {
-    enable = true;
-    oh-my-zsh = { 
-      enable = true;
-      theme = "steeef";
-    };
-  };
-  
-  programs.git.enable = true;
 
   home.packages = with pkgs; [
     thunderbird
-    neovide
     obsidian
 
     poppler
@@ -77,8 +66,5 @@
   home.sessionVariables = {
      EDITOR = "nvim";
   };
-  
-  # Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
  
 }
