@@ -1,13 +1,7 @@
 { pkgs, ... }:
 {
 
-  hardware.opengl = {
-    enable = true;
-    driSupport = true;
-    driSupport32Bit = true;
-  };
-  # hardware.opengl has beed changed to hardware.graphics
-  # Not yet (true in unstable and from 24.11)
+  hardware.graphics.enable = true;
   
   # works in both wayland and X11
   services.xserver.videoDrivers = ["nvdia"];
