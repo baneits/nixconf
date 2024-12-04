@@ -1,9 +1,10 @@
 {pkgs, ...}:
 {
   imports = [
-    #./mako.nix
+    ./kitty.nix
     ./waybar.nix
-    ./rofi
+    ./mako.nix
+    ./rofi.nix
   ];
 
   xdg.mimeApps.enable = true;
@@ -13,9 +14,9 @@
   ];
 
   home.sessionVariables = {
-    # MOZ_ENABLE_WAYLAND = 1;
-    # QT_QPA_PLATFORM = "wayland";
-    # LIBSEAT_BACKEND = "logind";
+    MOZ_ENABLE_WAYLAND = 1;
+    QT_QPA_PLATFORM = "wayland";
+    LIBSEAT_BACKEND = "logind";
   };
 
   xdg.portal.extraPortals = [pkgs.xdg-desktop-portal-wlr];

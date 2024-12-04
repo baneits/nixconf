@@ -29,11 +29,7 @@
     poppler
     zathura
 
-    waybar
-    dunst
-    libnotify
     swww
-    kitty
   ];
 
   services.udiskie.enable = true;
