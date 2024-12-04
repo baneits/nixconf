@@ -1,18 +1,18 @@
-# Edit this configuration file to define what should be installed on
-# your system.  Help is available in the configuration.nix(5) man page
-# and in the NixOS manual (accessible by running ‘nixos-help’).
+{ 
+  pkgs,
+  lib, 
+  inputs, 
+  ... 
+}: {
+  imports = [ 
+    ./hardware-configuration.nix
+    ./nvidia.nix
+    
+    ../common/users/basti1
 
-{ pkgs, lib, inputs, ... }:
-
-{
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-      ./nvidia.nix
-      
-      ../common/optional/mysql.nix # for DataBases lecture
-      ../common/optional/pipewire.nix
-    ];
+    ../common/optional/mysql.nix # for DataBases lecture
+    ../common/optional/pipewire.nix
+  ];
 
   # Bootloader.
   boot.loader.efi.canTouchEfiVariables = true;
@@ -28,10 +28,6 @@
 
   networking.hostName = "nitro5"; # Define your hostname.
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
-
-  # Configure network proxy if necessary
-  # networking.proxy.default = "http://user:password@proxy:port/";
-  # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Enable networking
   networking.networkmanager.enable = true;
@@ -68,30 +64,18 @@
   };
 
   # Configure console keymap
-  console.keyMap = "fr";
-
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.basti1 = {
-    isNormalUser = true;
-    description = "Bastien D";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [];
-    shell = pkgs.zsh;
-  };
+  console.keyMap = "fr"; 
 
   programs.zsh.enable = true;
 
   # Enable Firefox
   programs.firefox.enable = true;
   
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  # Enable Flakes
-  nix.settings.experimental-features = [ "nix-command" "flakes"];
-
   # List packages installed in system profile. To search, run:
-  environment.systemPackages = with pkgs; [];
+  environment.systemPackages = with pkgs; [
+    git
+    neovim
+  ];
  
   services.udisks2.enable = true;
   # automount usb drives

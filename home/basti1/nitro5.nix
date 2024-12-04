@@ -1,25 +1,19 @@
-{ inputs, lib, config, pkgs, ... }:
-
 {
+  config, 
+  lib,
+  pkgs,
+  ... 
+}: {
   imports = [
-    ./global
+    ./common
+
     ./features/desktop/hyprland
+    ./features/yazi.nix
   ];
   
-  nixpkgs = {
-  overlays = [];
-  # Configure your nixpkgs instance
-  config = {
-    # Disable if you don't want unfree packages
-    allowUnfree = true;
-    # Workaround for https://github.com/nix-community/home-manager/issues/2942
-    allowUnfreePredicate = _: true;
-    };
-  };
-
   home = {
     username = "basti1";
-    homeDirectory = "/home/basti1";
+    homeDirectory = lib.mkDefault "/home/{$config.home.username}";
   };
  
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
@@ -35,6 +29,8 @@
       theme = "steeef";
     };
   };
+  
+  programs.git.enable = true;
 
   home.packages = with pkgs; [
     thunderbird
@@ -82,5 +78,7 @@
      EDITOR = "nvim";
   };
   
-  
+  # Let Home Manager install and manage itself.
+  programs.home-manager.enable = true;
+ 
 }

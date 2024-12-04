@@ -1,40 +1,41 @@
 {
-  description = "A very basic flake";
+  description = "My NixOS configuration. Inspired by Vimjoyer, misterio77 and sascha koenig";
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-24.05";
-    home-manager.url = "github:nix-community/home-manager/release-24.05";
-    home-manager.inputs.nixpkgs.follows = "nixpkgs";
     
+    home-manager = {
+      url = "github:nix-community/home-manager/release-24.05";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
   };
 
-  outputs = { self, nixpkgs, home-manager, systems,... } @ inputs:
+  outputs = {
+    self,
+    nixpkgs, 
+    home-manager,
+    ...
+  } @ inputs:
   let 
     inherit (self) outputs;
-    lib = nixpkgs.lib // home-manager.lib;
   in
   {
-    inherit lib;
-    nixosModules = import ./modules/nixos;
-    homeManagerModules = import ./modules/home-manager/default.nix;
-    #homeManagerModules is used in ./home/global
     nixosConfigurations = {
       # Laptop
-      nitro5 = lib.nixosSystem { 
-        specialArgs = { inherit inputs outputs; };
+      nitro5 = nixpkgs.lib.nixosSystem { 
+        specialArgs = { inherit inputs outputs;};
         modules = [./hosts/nitro5/configuration.nix];
       };
     };
     
-    # Standalone home-manager configuration entrypoint
-    # Available through 'home-manager --flake .#your-username@your-hostname'
     homeConfigurations = {
       # Laptop
-      "basti1@nitro5" = lib.homeManagerConfiguration {
-        modules = [./home/nitro5.nix];
+      "basti1@nitro5" = home-manager.lib.homeManagerConfiguration { 
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
         extraSpecialArgs = {inherit inputs outputs;};
+	modules = [./home/basti1/nitro5.nix];
         
       };	
     };
