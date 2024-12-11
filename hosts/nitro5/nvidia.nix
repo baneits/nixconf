@@ -1,8 +1,11 @@
 { pkgs, ... }:
 {
 
-  hardware.graphics.enable = true;
-  
+  hardware.graphics = { 
+    enable = true;
+    enable32Bit = true;
+  };
+
   # works in both wayland and X11
   services.xserver.videoDrivers = ["nvdia"];
   # services.xserver.videoDrivers = ["amdgpu"];

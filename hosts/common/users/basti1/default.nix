@@ -24,8 +24,9 @@ in {
     ];
     packages = [pkgs.home-manager];
   };
-
-  home-manager.users.${username} = import ../../../../home/${username}/${config.networking.hostName}.nix;
+  
+  # Uncomment this line and the one in defaultUser.nix to use home-manager as a NixOS module
+  # home-manager.users.${username} = import ../../../../home/${username}/${config.networking.hostName}.nix;
 
 
 }

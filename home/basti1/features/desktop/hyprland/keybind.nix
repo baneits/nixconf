@@ -41,7 +41,10 @@
 	"$mainMod SHIFT, F, togglefloating"
 	"$mainMod, P, pseudo" # dwindle
 	"$mainMod, J, togglesplit" # dwindle
-        
+	
+	# reload waybar
+	"$mainMod SHIFT, w, exec, waybar"
+
 	# Launch application with rofi
 	"$mainMod, S, exec, rofi -show drun -show-icons"
 

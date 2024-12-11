@@ -28,7 +28,7 @@
 
     poppler
     zathura
-
+    xdg-utils
     swww
   ];
 
@@ -62,5 +62,4 @@
   home.sessionVariables = {
      EDITOR = "nvim";
   };
- 
 }

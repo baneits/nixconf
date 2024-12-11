@@ -6,13 +6,13 @@
   ...
 }: {
   imports = [
-    inputs.home-manager.nixosModules.home-manager
+    #inputs.home-manager.nixosModules.home-manager
   ];
 
-  home-manager = {
-    useUserPackages = true;
-    extraSpecialArgs = {inherit inputs outputs;};
-  };
+  #home-manager = {
+  #  useUserPackages = true;
+  #  extraSpecialArgs = {inherit inputs outputs;};
+  #};
 
   nixpkgs = {
     # You can add overlays here

@@ -25,11 +25,14 @@
   wayland.windowManager.hyprland = {
     enable = true;
     xwayland.enable = true;
-
     # For now an almost 1:1 copy of the original Hyprland.conf
     settings = {
-     
-      exec-once = "bash ~/.config/hypr/start.sh";
+      exec-once = [
+	"waybar "
+        "swww init"
+        "udiskie"
+        "nm-applet --indicator"
+      ];
 
       monitor = "eDP-1, 1920x1080@60.02, 0x0, 1";
 

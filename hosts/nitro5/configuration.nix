@@ -12,6 +12,7 @@
 
     ../common/optional/mysql.nix # for DataBases lecture
     ../common/optional/pipewire.nix
+    ../common/optional/wine.nix
   ];
 
   # Bootloader.
