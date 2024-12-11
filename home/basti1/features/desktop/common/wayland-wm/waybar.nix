@@ -123,7 +123,7 @@ in {
               "󰕾"
             ];
           };
-          # on-click = lib.getExe pkgs.pavucontrol;
+          on-click = lib.getExe pkgs.pavucontrol;
         };
 	network = {
           interval = 3;
