@@ -1,6 +1,8 @@
+{pkgs, ...}:
 {
   security.rtkit.enable = true;
   hardware.pulseaudio.enable = false;
+  hardware.pulseaudio.package = pkgs.pulseaudioFull;
   services.pipewire = {
     enable = true;
     alsa.enable = true;

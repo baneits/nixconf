@@ -10,6 +10,7 @@
     
     ../common/users/basti1
 
+    ../common/optional/bluetooth.nix
     ../common/optional/mysql.nix # for DataBases lecture
     ../common/optional/pipewire.nix
     ../common/optional/wine.nix
@@ -66,6 +67,9 @@
 
   # Configure console keymap
   console.keyMap = "fr"; 
+
+  # Enable dconf for GTK apps (blueman-services mainly)
+  programs.dconf.enable = true;
 
   programs.zsh.enable = true;
 

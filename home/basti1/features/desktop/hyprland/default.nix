@@ -32,9 +32,15 @@
         "swww init"
         "udiskie"
         "nm-applet --indicator"
+	"blueman-applet"
       ];
-
-      monitor = "eDP-1, 1920x1080@60.02, 0x0, 1";
+      
+      # For monitor config see https://wiki.hyprland.org/Configuring/Monitors/
+      monitor = [
+	"eDP-1, 1920x1080@60.02, 0x0, 1"
+	"desc:Dell Inc. DELL 2709W TR0708C30MGS, preferred, -1920x0, 1" # Screen from the JES Desk
+	# ", preferred, 1920x0, 1" # Any random monitor will be on the left of the main screen
+      ];
 
       env = [
         "XCURSOR_SIZE, 24"
