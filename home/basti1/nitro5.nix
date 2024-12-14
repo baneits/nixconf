@@ -6,8 +6,10 @@
 }: {
   imports = [
     ./common
-
+    
+    ./features/nvim
     ./features/desktop/hyprland
+    ./features/games
     ./features/yazi.nix
   ];
   
@@ -20,8 +22,6 @@
   home.stateVersion = "23.11"; 
 
   # Add stuff
-  programs.neovim.enable = true;
-
   home.packages = with pkgs; [
     thunderbird
     obsidian
@@ -59,7 +59,4 @@
   #
   #  /etc/profiles/per-user/basti1/etc/profile.d/hm-session-vars.sh
   #
-  home.sessionVariables = {
-     EDITOR = "nvim";
-  };
 }
