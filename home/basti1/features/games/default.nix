@@ -4,6 +4,7 @@
   ...
 }: {
   imports = [
+    ./ankama-launcher.nix
     # ./steam.nix
     ./prism-launcher.nix
     ./mangohud.nix
@@ -12,4 +13,6 @@
     # package for steam
     # packages = with pkgs; [gamescope];
   };
+
+  games.ankama.enable = true;
 }
