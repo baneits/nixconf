@@ -98,10 +98,10 @@
       
       bindl = [
         # requires playerctl
-        "XF86AudioNext, exec, playerctl next"
-        "XF86AudioPause, exec, playerctl play-pause"
-        "XF86AudioPlay, exec, playerctl play-pause"
-	      "XF86AudioPrev, exec, playerctl previous"
+        # "XF86AudioNext, exec, playerctl next"
+        # "XF86AudioPause, exec, playerctl play-pause"
+        # "XF86AudioPlay, exec, playerctl play-pause"
+	      # "XF86AudioPrev, exec, playerctl previous"
       ];
       
       # Laptop multimedia keys for volume and LCD Brightness

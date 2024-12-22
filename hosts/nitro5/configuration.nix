@@ -6,8 +6,9 @@
 }: {
   imports = [ 
     ./hardware-configuration.nix
-    ./nvidia.nix
-    
+    ./nvidia.nix # see https://github.com/NixOS/nixos-hardware/tree/master/common/gpu/nvidia
+    ../common/global
+
     ../common/users/basti1
 
     ../common/optional/bluetooth.nix

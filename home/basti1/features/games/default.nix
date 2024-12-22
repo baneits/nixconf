@@ -5,7 +5,7 @@
 }: {
   imports = [
     ./ankama-launcher.nix
-    # ./steam.nix
+    ./steam.nix
     ./prism-launcher.nix
     ./mangohud.nix
   ];

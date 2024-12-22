@@ -2,9 +2,10 @@
 {
   lib,
   inputs,
-  outputs,
   ...
-}: {
+}: let
+  flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
+in {
   imports = [
     #inputs.home-manager.nixosModules.home-manager
   ];
@@ -34,18 +35,20 @@
 
   nix = {
     settings = {
+      auto-optimise-store = true;
       experimental-features = "nix-command flakes";
+      warn-dirty = false;
     };
     # garbage collector
     gc = {
       automatic = true;
+      dates = "weekly";
       options = "--delete-old";
     };
-    optimise.automatic = true;
-    registry =
-      (lib.mapAttrs (_: flake: {inherit flake;}))
-      ((lib.filterAttrs (_: lib.isType "flake")) inputs);
-    nixPath = ["/etc/nix/path"];
+    
+    # Add each flake input as a registry and nix_path
+    registry = lib.mapAttrs (_: flake: {inherit flake;}) flakeInputs;
+    nixPath = lib.mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
   };
 }
 

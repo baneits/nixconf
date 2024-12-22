@@ -15,9 +15,8 @@
   };
  
   home.packages = with pkgs; [
-    grim
-    slurp
-    wl-clipboard
+    grimblast
+    hyprpicker
     
     networkmanagerapplet
   ];
@@ -25,14 +24,13 @@
   wayland.windowManager.hyprland = {
     enable = true;
     xwayland.enable = true;
-    # For now an almost 1:1 copy of the original Hyprland.conf
     settings = {
       exec-once = [
-	"waybar "
+	      "waybar "
         "swww init"
         "udiskie"
         "nm-applet --indicator"
-	"blueman-applet"
+	      "blueman-applet"
       ];
       
       # For monitor config see https://wiki.hyprland.org/Configuring/Monitors/
