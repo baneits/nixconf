@@ -1,4 +1,8 @@
-{lib, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   wayland.windowManager.hyprland.settings = {
 
     "$mainMod" = "SUPER";
@@ -33,23 +37,27 @@
         k = up;
         j = down;
       };
+      grimblast = lib.getExe pkgs.grimblast;
     in
       [
         "$mainMod, Q, exec, kitty"
         "$mainMod, C, killactive"
         "$mainMod,M,exit"
-	"$mainMod SHIFT, F, togglefloating"
-	"$mainMod, P, pseudo" # dwindle
-	"$mainMod, J, togglesplit" # dwindle
+	      "$mainMod SHIFT, F, togglefloating"
+	      "$mainMod, P, pseudo" # dwindle
+	      "$mainMod, J, togglesplit" # dwindle
 	
-	# reload waybar
-	"$mainMod SHIFT, w, exec, waybar"
+	      # reload waybar
+	      "$mainMod SHIFT, w, exec, waybar"
 
-	# Launch application with rofi
-	"$mainMod, S, exec, rofi -show drun -show-icons"
+	      # Launch application with rofi
+	      "$mainMod, S, exec, rofi -show drun -show-icons"
+        
+        # Screenshots
+        ",Print,exec,${grimblast} --notify --freeze copysave area"
+        "SHIFT,Print,exec,${grimblast} --notify --freeze copy output"
 
-	#"$mainMod ,f,fullscreen,1"
-        #"$mainMod SHIFT,f,fullscreen,0"
+	      #"$mainMod ,f,fullscreen,1"
 
         #"$mainMod ,minus,splitratio,-0.25"
         #"$mainMod SHIFT,minus,splitratio,-0.3333333"
@@ -65,8 +73,8 @@
         #"$mainMod ,u,togglespecialworkspace"
         #"$mainMod SHIFT,u,movetoworkspacesilent,special"
 
-	"$mainMod, mouse_down, workspace, e+1"
-	"$mainMod, mouse_up, workspace, e-1"
+	      "$mainMod, mouse_down, workspace, e+1"
+	      "$mainMod, mouse_up, workspace, e-1"
       ]
       ++
       # Change workspace
@@ -106,9 +114,11 @@
       
       # Laptop multimedia keys for volume and LCD Brightness
       bindel = [
+        # volume
         ",XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+" 
         ",XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
         ",XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        # Brightness control (only works if the system has brightnessctl)
 	      ",XF86MonBrightnessUp, exec, brightnessctl s 5%+"
         ",XF86MonBrightnessDown, exec, brightnessctl s 5%-" 
       ];
