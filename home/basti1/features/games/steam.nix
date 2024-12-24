@@ -26,9 +26,13 @@
     gamescope = lib.concatStringsSep " " [
       (lib.getExe pkgs.gamescope)
       # "--output-width ${toString monitor.width}"
+      "--output-width 1920"
       # "--output-height ${toString monitor.height}"
+      "--output-height 1080"
       # "--framerate-limit ${toString monitor.refreshRate}"
+      "--framerate-limit 60"
       # "--prefer-output ${monitor.name}"
+      "--prefer-output eDP-1"
       "--adaptive-sync"
       "--expose-wayland"
       "--hdr-enabled"
@@ -54,7 +58,7 @@ in {
     pkgs.gamescope
     pkgs.protontricks
   ];
-  # uncomment when impermanence is added (remember to modify the directories)
+  # uncomment when impermanence is added
   # home.persistence = {
   #   "/persist/${config.home.homeDirectory}" = {
   #     allowOther = true;
@@ -63,12 +67,6 @@ in {
   #         directory = ".factorio";
   #         method = "bindfs";
   #       }
-  #       ".config/Hero_Siege"
-  #       ".config/unity3d/Berserk Games/Tabletop Simulator"
-  #       ".config/unity3d/IronGate/Valheim"
-  #       ".local/share/Tabletop Simulator"
-  #       ".local/share/Paradox Interactive"
-  #       ".paradoxlauncher"
   #       ".local/share/Steam"
   #     ];
   #   };

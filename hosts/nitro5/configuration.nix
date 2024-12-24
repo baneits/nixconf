@@ -5,8 +5,9 @@
   ... 
 }: {
   imports = [ 
+    inputs.hardware.nixosModules.common-gpu-nvidia # remember to set the busses
+
     ./hardware-configuration.nix
-    ./nvidia.nix # see https://github.com/NixOS/nixos-hardware/tree/master/common/gpu/nvidia
     ../common/global
 
     ../common/users/basti1
@@ -113,4 +114,15 @@
   # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
   system.stateVersion = "24.05"; # Did you read the comment?
 
+  # TODO : clean up and move to a better place
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true; # mandatory for steam
+  };
+  hardware.nvidia.open = true;
+  hardware.nvidia.prime = {
+  #To find the busses use the command *nix shell nixpkgs#pciutils -c lspci | grep ' VGA '*
+    intelBusId = "PCI:0:2:0";
+    nvidiaBusId = "PCI:1:0:0";
+  };
 }

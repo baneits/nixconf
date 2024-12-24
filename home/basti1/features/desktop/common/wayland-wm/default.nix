@@ -2,9 +2,11 @@
 {
   imports = [
     ./kitty.nix
-    ./waybar.nix
     ./mako.nix
     ./rofi.nix
+    ./waybar.nix
+    ./swayidle.nix
+    ./swaylock.nix
   ];
 
   xdg.mimeApps.enable = true;

@@ -37,7 +37,6 @@
         k = up;
         j = down;
       };
-      grimblast = lib.getExe pkgs.grimblast;
     in
       [
         "$mainMod, Q, exec, kitty"
@@ -52,10 +51,6 @@
 
 	      # Launch application with rofi
 	      "$mainMod, S, exec, rofi -show drun -show-icons"
-        
-        # Screenshots
-        ",Print,exec,${grimblast} --notify --freeze copysave area"
-        "SHIFT,Print,exec,${grimblast} --notify --freeze copy output"
 
 	      #"$mainMod ,f,fullscreen,1"
 

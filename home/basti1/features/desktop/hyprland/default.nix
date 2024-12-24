@@ -1,5 +1,10 @@
-{ pkgs, config, lib, outputs, ... }:
-{
+{ 
+  pkgs, 
+  config, 
+  lib, 
+  outputs, 
+  ... 
+}: {
   imports = [
     ./../common
     ./../common/wayland-wm
@@ -108,7 +113,7 @@
 
       dwindle = {
         pseudotile = true;
-        preserve_split = true;
+        # preserve_split = true;
       };
 
       master = {
@@ -116,16 +121,13 @@
 	    };
 
 	    misc = {
-        force_default_wallpaper = -1;
-	      disable_hyprland_logo = false;
+        focus_on_activate = true;
+        new_window_takes_over_fullscreen = 2;
 	    };
 
 	    input = {
         kb_layout = "fr";
-	      follow_mouse = 1;
-	      sensitivity = 0.5; # Between -1.0 and 1.0
-
-	      touchpad.natural_scroll = false;
+        numlock_by_default = true;
 		  };
 
       
@@ -133,11 +135,29 @@
         # Ignore maximize requests from apps
         "suppressevent maximize, class:.*"
         
-	# Fix some dragging issues with XWayland
+        # Fix some dragging issues with XWayland
         "nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0" 
       ];
-      
-    };
 
+      bind = let
+        grimblast = lib.getExe pkgs.grimblast;
+
+      in 
+        [
+          # Screenshotting
+          ",Print,exec,${grimblast} --notify --freeze copysave area"
+          "SHIFT,Print,exec,${grimblast} --notify --freeze copy output"
+        ]
+        ++ (
+        # Screen lock
+          let 
+            swaylock = lib.getExe config.programs.swaylock.package;
+          in
+            lib.optionals config.programs.swaylock.enable [
+              "SUPER, backspace, exec, ${swaylock} -S --grace 2 --grace-no-mouse"
+            ]
+        );
+        # TODO : move app launcher keybinds here + add mako keybinds + keybinds for audio and brightness
+    };
   };
 }
