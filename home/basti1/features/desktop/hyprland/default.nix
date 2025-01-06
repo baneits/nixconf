@@ -50,6 +50,7 @@
 	      "HYRPCURSOR_SIZE, 24"
         # For screenshots default folder
         "XDG_SCREENSHOTS_DIR,$HOME/Pictures/screenshots"
+        "GDK_DISABLE, vulkan" # for pavucontrol to not crash on launch
       ];
 
       general = {
@@ -115,22 +116,26 @@
         pseudotile = true;
         # preserve_split = true;
       };
-
       master = {
           new_status = "master";
-	    };
-
-	    misc = {
-        focus_on_activate = true;
-        new_window_takes_over_fullscreen = 2;
 	    };
 
 	    input = {
         kb_layout = "fr";
         numlock_by_default = true;
 		  };
+      device = [
+        {
+          name = "logitech-ergo-m575";
+          sensitivity = 0.5;
+        }
+      ];
 
-      
+	    misc = {
+        focus_on_activate = true;
+        new_window_takes_over_fullscreen = 2;
+	    };
+
       windowrulev2 = [
         # Ignore maximize requests from apps
         "suppressevent maximize, class:.*"

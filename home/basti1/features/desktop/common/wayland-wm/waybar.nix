@@ -32,37 +32,37 @@ in {
         gtk-layer-shell = true;
         height = 0;
         modules-left = [
-	  "hyprland/workspaces"
-	];
+	        "hyprland/workspaces"
+	      ];
         modules-center = [
-	  # "custom/hostname"
-	  "cpu"
-	  "memory"
-	  "clock"
-	];
+          # "custom/hostname"
+	        "cpu"
+	        "memory"
+	        "clock"
+	      ];      
         modules-right = [
           "tray"
-	  "network"
-	  "pulseaudio"
-	  "battery"
+	        "network"
+	        "pulseaudio"
+	        "battery"
         ];
 
         clock = {
-	  interval = 1;	
+	        interval = 1;	
           format = "  {:%d/%m  %R}";
           tooltip-format = "
-	    <big>{:%Y %B}</big>
-	    <tt><small>{calendar}</small></tt>";
+	          <big>{:%Y %B}</big>
+	          <tt><small>{calendar}</small></tt>";
         };
 
-	cpu = {
-	  format = " {usage}%";
-	};
+        cpu = {
+	        format = " {usage}%";
+	      };
 
-	memory = {
-	  interval = 5;
-	  format = " {}%";
-	};
+	      memory = {
+	        interval = 5;
+	        format = " {}%";
+	      };
 
         "hyprland/workspaces" = {
           disable-scroll = true;
@@ -79,13 +79,13 @@ in {
             "5" = "";
             "6" = "";
             "7" = "";
-	  };
+	        };
         };
         tray = {
           icon-size = 13;
           spacing = 10;
         };
-	battery = {
+	      battery = {
           interval = 10;
           format-icons = [
             "󰁺"
@@ -103,7 +103,7 @@ in {
           format-charging = "󰂄 {capacity}%";
           onclick = "";
         };
-	"custom/hostname" = {
+	      "custom/hostname" = {
           exec = mkScript {script = ''
             echo "$USER@$HOSTNAME"
           '';};
@@ -111,7 +111,7 @@ in {
             systemctl --user restart waybar
           '';};
         };
-	pulseaudio = {
+	      pulseaudio = {
           format-source = "󰍬 {volume}%";
           format-source-muted = "󰍭 0%";
           format = "{icon} {volume}% {format_source}";
@@ -125,7 +125,7 @@ in {
           };
           on-click = lib.getExe pkgs.pavucontrol;
         };
-	network = {
+	      network = {
           interval = 3;
           format-wifi = "   {essid}";
           format-ethernet = "󰈁 Connected";
@@ -135,6 +135,13 @@ in {
             {ipaddr}/{cidr}
             Up: {bandwidthUpBits}
             Down: {bandwidthDownBits}'';
+        };
+        idle_inhibitor = {
+          format = "{icon}";
+          format-icons = {
+            activated = "󰒳";
+            deactivated = "󰒲";
+          };
         };
       };
     };

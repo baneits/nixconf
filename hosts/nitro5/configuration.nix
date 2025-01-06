@@ -5,8 +5,10 @@
   ... 
 }: {
   imports = [ 
+    inputs.hardware.nixosModules.common-cpu-intel
     inputs.hardware.nixosModules.common-gpu-nvidia # remember to set the busses
-
+    inputs.hardware.nixosModules.common-pc-ssd
+    
     ./hardware-configuration.nix
     ../common/global
 

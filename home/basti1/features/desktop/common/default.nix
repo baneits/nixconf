@@ -3,6 +3,7 @@
     ./font.nix
     ./pavucontrol.nix
     ./playerctl.nix
+    ./qt.nix
     ./vesktop.nix
   ];
 
