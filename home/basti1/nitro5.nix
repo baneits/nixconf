@@ -10,6 +10,8 @@
     ./features/nvim
     ./features/desktop/hyprland
     ./features/games
+
+    ./features/latex.nix
     ./features/yazi.nix
   ];
   
