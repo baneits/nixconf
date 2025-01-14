@@ -12,6 +12,7 @@
     ./features/games
 
     ./features/latex.nix
+    ./features/xdg.nix
     ./features/yazi.nix
   ];
   
@@ -32,6 +33,7 @@
     zathura
     xdg-utils
     swww
+    libreoffice
   ];
 
   services.udiskie.enable = true;
