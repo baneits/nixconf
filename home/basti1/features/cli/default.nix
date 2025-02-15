@@ -4,6 +4,7 @@
 } : {
 
   imports = [
+    ./cmus.nix
     ./zsh.nix
     ./fzf.nix
   ];

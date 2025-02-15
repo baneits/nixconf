@@ -15,7 +15,7 @@ in {
     timeouts = [
       {
         timeout = lockTime;
-        command = "${swaylock} -i ~/Wallpapers/Aegir.png --daemonize --grace 15";
+        command = "${swaylock} -S --daemonize --grace 15";
       }
     ];
 
