@@ -38,7 +38,7 @@
       "basti1@nitro5" = home-manager.lib.homeManagerConfiguration { 
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
         extraSpecialArgs = {inherit inputs outputs;};
-	modules = [./home/basti1/nitro5.nix];
+	      modules = [./home/basti1/nitro5.nix];
         
       };	
     };
