@@ -136,13 +136,6 @@ in {
             Up: {bandwidthUpBits}
             Down: {bandwidthDownBits}'';
         };
-        idle_inhibitor = {
-          format = "{icon}";
-          format-icons = {
-            activated = "󰒳";
-            deactivated = "󰒲";
-          };
-        };
       };
     };
 

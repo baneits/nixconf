@@ -47,7 +47,7 @@
 	      "$mainMod, J, togglesplit" # dwindle
 	
 	      # reload waybar
-	      "$mainMod SHIFT, w, exec, waybar"
+	      "$mainMod SHIFT, w, exec, systemctl --user restart waybar"
 
 	      # Launch application with rofi
 	      "$mainMod, S, exec, rofi -show drun -show-icons"
