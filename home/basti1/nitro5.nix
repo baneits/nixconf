@@ -14,6 +14,7 @@
     ./features/latex.nix
     ./features/xdg.nix
     ./features/yazi.nix
+    ./features/zathura.nix
   ];
   
   home = {
@@ -29,8 +30,6 @@
     thunderbird
     obsidian
 
-    poppler
-    zathura
     xdg-utils
     swww
     libreoffice
