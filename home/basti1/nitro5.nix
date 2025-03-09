@@ -21,7 +21,7 @@
     username = lib.mkDefault "basti1";
     homeDirectory = lib.mkDefault "/home/${config.home.username}";
   };
-
+  
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   home.stateVersion = "23.11"; 
 
@@ -34,6 +34,7 @@
     swww
     libreoffice
   ];
+  
 
   services.udiskie.enable = true;
 

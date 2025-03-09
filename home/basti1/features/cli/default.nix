@@ -5,8 +5,9 @@
 
   imports = [
     ./cmus.nix
-    ./zsh.nix
     ./fzf.nix
+    ./git.nix
+    ./zsh.nix
   ];
   
   home.packages = with pkgs; [
