@@ -12,6 +12,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    nvf = {
+      url = "github:notashelf/nvf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # hyprland.url = "git+https://github.com/hyprwm/Hyprland?submodules=1";
   };
 
@@ -19,6 +23,7 @@
     self,
     nixpkgs, 
     home-manager,
+    nvf,
     ...
   } @ inputs:
   let 
@@ -38,7 +43,10 @@
       "basti1@nitro5" = home-manager.lib.homeManagerConfiguration { 
         pkgs = nixpkgs.legacyPackages.x86_64-linux;
         extraSpecialArgs = {inherit inputs outputs;};
-	      modules = [./home/basti1/nitro5.nix];
+	      modules = [
+          ./home/basti1/nitro5.nix
+          nvf.homeManagerModules.default # 'programs.nvf.*' needs to be defined
+        ];
         
       };	
     };
