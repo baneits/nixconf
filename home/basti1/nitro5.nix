@@ -11,8 +11,6 @@
     ./features/desktop/hyprland
     ./features/games
 
-    ./features/nvf.nix
-    
     ./features/latex.nix
     ./features/xdg.nix
     ./features/yazi.nix

@@ -4,6 +4,7 @@
 } : {
 
   imports = [
+    ./btop.nix
     ./cmus.nix
     ./fzf.nix
     ./git.nix
