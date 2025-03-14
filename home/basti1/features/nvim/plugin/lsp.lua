@@ -27,16 +27,27 @@ local cmp_nvim_lsp = require("cmp_nvim_lsp")
   end,
 })
 
-local capabilities = cmp_nvim_lsp.default_capabilities()
 
+local capabilities = cmp_nvim_lsp.default_capabilities()
 
 lspconfig.lua_ls.setup {
   capabilities = capabilities,
 }
 
-lspconfig.nixd.setup {
+lspconfig.nixd.setup({
   capabilities = capabilities,
-}
+  cmd = {"nixd"},
+  settings = {
+    nixd = {
+      nixpkgs = {
+        expr = "import <nixpkgs> {}",
+      },
+      formatting = {
+        command = {"alejandra"}, -- or nixfmt or nixpkgs-fmt
+      },
+    },
+  },
+})
 
 lspconfig.pyright.setup {
   capabilities = capabilities,

@@ -1,8 +1,11 @@
 {
   pkgs,
+  inputs,
   ...
 }:{
   home.sessionVariables.EDITOR = "nvim";
+
+  nix.nixPath = ["nixpkgs = ${inputs.nixpkgs}"];
 
   programs.neovim = {
     
@@ -16,9 +19,15 @@
       nixd
       pyright
     ];
+    
 
     plugins = with pkgs.vimPlugins; [
-
+      # Theme
+      {
+        plugin = tokyonight-nvim;
+        #type = "lua";
+        #config = "${builtins.readFile ./plugin/tokyonight.lua}";
+      }
       {
         plugin = telescope-nvim;
         type = "lua";
@@ -39,8 +48,11 @@
       }
       cmp-nvim-lsp
       cmp-nvim-lua
+      nvim-autopairs
+      luasnip
 
-
+      # For training purposes
+      vim-be-good
       
       # Treesitter code highlighting packages
       {
@@ -64,10 +76,13 @@
       set softtabstop=0 "Use same length as 'tabstop'
       set shiftwidth=0 "Use same length as 'tabstop'
 
-	    "Line numbers
+      "Line numbers
       set number relativenumber
       '';
 
-    extraLuaConfig = ''${builtins.readFile ./remap.lua}'';
+    extraLuaConfig = ''
+    	${builtins.readFile ./remap.lua}
+    	${builtins.readFile ./plugin/others.lua}
+    '';
   };
 }
