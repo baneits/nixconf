@@ -1,4 +1,11 @@
-vim.g.mapleader = " " -- set <space> as the leader key
+vim.g.mapleader = vim.keycode('<Space>')
 
-vim.keymap.set("n", "<leader>e", vim.cmd.Ex) -- map ":Explore" to "<leader>pv" while in normal mode
+vim.keymap.set("n", "<leader>e", vim.cmd.Ex, {desc = 'Open the explorer'})
 
+
+
+------------------------
+-- Clipboard interaction
+------------------------
+vim.keymap.set({'n', 'x', 'o'}, 'gy', '"+y', {desc = 'Copy to clipboard'})
+vim.keymap.set({'n', 'x', 'o'}, 'gp', '"+p', {desc = 'Paste clipboard text'})

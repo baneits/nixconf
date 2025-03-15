@@ -8,6 +8,7 @@
     ./cmus.nix
     ./fzf.nix
     ./git.nix
+    ./shellAlias.nix
     ./zsh.nix
   ];
   

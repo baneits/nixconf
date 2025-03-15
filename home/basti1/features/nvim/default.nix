@@ -1,11 +1,8 @@
 {
   pkgs,
-  inputs,
   ...
 }:{
   home.sessionVariables.EDITOR = "nvim";
-
-  nix.nixPath = ["nixpkgs = ${inputs.nixpkgs}"];
 
   programs.neovim = {
     
@@ -81,8 +78,8 @@
       '';
 
     extraLuaConfig = ''
+    	${builtins.readFile ./options.lua}
     	${builtins.readFile ./remap.lua}
-    	${builtins.readFile ./plugin/others.lua}
     '';
   };
 }

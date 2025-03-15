@@ -8,7 +8,7 @@
     inputs.hardware.nixosModules.common-cpu-intel
     inputs.hardware.nixosModules.common-gpu-nvidia # remember to set the busses
     inputs.hardware.nixosModules.common-pc-ssd
-    
+
     ./hardware-configuration.nix
     ../common/global
 
@@ -20,6 +20,9 @@
     ../common/optional/pipewire.nix
     ../common/optional/vbox.nix
     ../common/optional/wine.nix
+
+    # for cachix
+    ./cachix.nix
   ];
 
   # Bootloader.
@@ -84,9 +87,14 @@
   
   # List packages installed in system profile. To search, run:
   environment.systemPackages = with pkgs; [
+    # Both of these are activated and configured via HM
     git
     neovim
+    cachix # TODO: remove cachix after tensorflow is added
   ];
+
+  # For cachix to work
+  # nix.settings.trusted-users = ["root" "basti1"];
  
   services.udisks2.enable = true;
   # automount usb drives
