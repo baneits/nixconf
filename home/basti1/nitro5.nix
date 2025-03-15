@@ -33,6 +33,8 @@
     xdg-utils
     swww
     libreoffice
+
+    alejandra
   ];
   
 

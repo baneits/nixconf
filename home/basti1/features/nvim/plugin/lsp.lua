@@ -53,6 +53,18 @@ lspconfig.nixd.setup({
       formatting = {
         command = {'alejandra'}, -- or nixfmt or nixpkgs-fmt
       },
+      options = {
+        nixos = {
+          -- Add nixpkgs options completion
+          -- Rename 'nitro5' by your configuration name
+          expr = '(builtins.getFlake ("git+file://" + toString ./.)).nixosConfigurations.nitro5.options',
+        },
+        home_manager = {
+          -- By default there is no home-manager options completion
+          -- Rename 'basti1@nitro5' by your own home configuration name
+          expr = '(builtins.getFlake ("git+file://" + toString ./.)).homeConfigurations."basti1@nitro5".options',
+        },
+      },
     },
   },
 })
@@ -60,5 +72,3 @@ lspconfig.nixd.setup({
 lspconfig.pyright.setup {
   capabilities = capabilities,
 }
-
-
