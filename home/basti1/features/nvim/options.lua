@@ -22,5 +22,19 @@ vim.o.hlsearch = false
 ------------------------
 -- Theme config
 ------------------------
+require('tokyonight').setup({
+	style = 'moon',
+  transparent = true,
+	on_highlights = function (hl, c)
+		-- set telescope bg transparent
+		hl.TelescopeNormal = {
+			fg = c.fg_dark,
+		}
+		hl.TelescopeBorder = {
+			fg = c.bg_dark,
+		}
+	end,
+})
+
 vim.cmd[[colorscheme tokyonight]]
 
