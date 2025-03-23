@@ -3,6 +3,7 @@
 ------------------------
 -- Enable line numbers
 vim.o.number = true
+vim.o.relativenumber = true
 
 -- Disable line wrapping
 vim.o.wrap = false
@@ -11,6 +12,7 @@ vim.o.wrap = false
 -- Adjust the width of the tab character
 vim.o.tabstop = 2
 vim.o.shiftwidth = 2
+vim.o.expandtab = true
 
 -- Ignore case when search pattern is all lowercase
 vim.o.smartcase = true

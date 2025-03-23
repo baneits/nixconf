@@ -50,6 +50,9 @@
 
       # For training purposes
       vim-be-good
+
+      # QoL
+      undotree
       
       # Treesitter code highlighting packages
       {

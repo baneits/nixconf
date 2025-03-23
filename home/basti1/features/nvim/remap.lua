@@ -1,6 +1,6 @@
 vim.g.mapleader = vim.keycode('<Space>')
 
-vim.keymap.set("n", "<leader>e", vim.cmd.Ex, {desc = 'Open the explorer'})
+vim.keymap.set("n", "<leader>pv", vim.cmd.Ex, {desc = 'Open the explorer'})
 
 
 
@@ -9,3 +9,8 @@ vim.keymap.set("n", "<leader>e", vim.cmd.Ex, {desc = 'Open the explorer'})
 ------------------------
 vim.keymap.set({'n', 'x', 'o'}, 'gy', '"+y', {desc = 'Copy to clipboard'})
 vim.keymap.set({'n', 'x', 'o'}, 'gp', '"+p', {desc = 'Paste clipboard text'})
+
+------------------------
+-- Undotree
+------------------------
+vim.keymap.set('n', '<leader><F5>', vim.cmd.UndotreeToggle)
