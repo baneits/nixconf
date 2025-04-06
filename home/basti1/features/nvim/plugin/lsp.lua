@@ -3,7 +3,6 @@ local cmp_nvim_lsp = require('cmp_nvim_lsp')
 
  vim.api.nvim_create_autocmd('LspAttach', {
   desc = 'LSP actions',
-  --group = vim.api.nvim_create_autogroup('UserLspConfig', {}),
   callback = function(ev)
 
     local opts = {buffer = ev.buf, remap = false}
@@ -15,7 +14,7 @@ local cmp_nvim_lsp = require('cmp_nvim_lsp')
     bufmap('n', 'gd', vim.lsp.buf.definition)
     bufmap('n', 'K', vim.lsp.buf.hover)
     bufmap('n', '<leader>vws', vim.lsp.buf.workspace_symbol)
-    -- bufmap('n', '<leader>vd', vim.lsp.diagnostic.open_float)
+    bufmap('n', '<leader>vd', vim.diagnostic.open_float)
     bufmap('n', '(d', vim.diagnostic.goto_next) -- remove when after nvim 0.11
     bufmap('n', ')d', vim.diagnostic.goto_prev) -- remove when after nvim 0.11
     -- bufmap('n', '(d', vim.diagnostic.jump({count=1, float = true})) -- uncumment after nvim 0.11
@@ -70,5 +69,9 @@ lspconfig.nixd.setup({
 })
 
 lspconfig.pyright.setup {
+  capabilities = capabilities,
+}
+
+lspconfig.rust_analyzer.setup {
   capabilities = capabilities,
 }

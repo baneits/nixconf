@@ -15,6 +15,7 @@
       lua-language-server  
       nixd
       pyright
+      rust-analyzer
     ];
     
 
@@ -62,6 +63,7 @@
           p.tree-sitter-bash
           p.tree-sitter-lua
           p.tree-sitter-python
+          p.tree-sitter-rust
         ]));
         type = "lua";
         config = "${builtins.readFile ./plugin/treesitter.lua}";
