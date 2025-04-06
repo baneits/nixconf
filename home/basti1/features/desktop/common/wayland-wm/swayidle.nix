@@ -7,7 +7,6 @@
   swaylock = "${config.programs.swaylock.package}/bin/swaylock";
 
   lockTime = 4 * 60; # TODO : configurable locktime. desktop(10 min)/laptop(4 min)
-
 in {
   services.swayidle = {
     enable = true;
@@ -18,6 +17,5 @@ in {
         command = "${swaylock} -S --daemonize --grace 15";
       }
     ];
-
   };
 }

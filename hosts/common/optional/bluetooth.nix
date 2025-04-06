@@ -3,8 +3,8 @@
     enable = true;
     powerOnBoot = false;
     settings = {
-      General = { 
-        Name = "Nitro5"; 
+      General = {
+        Name = "Nitro5";
       };
     };
   };

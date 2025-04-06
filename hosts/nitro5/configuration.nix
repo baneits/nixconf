@@ -1,10 +1,10 @@
-{ 
+{
   pkgs,
-  lib, 
-  inputs, 
-  ... 
+  lib,
+  inputs,
+  ...
 }: {
-  imports = [ 
+  imports = [
     inputs.hardware.nixosModules.common-cpu-intel
     inputs.hardware.nixosModules.common-gpu-nvidia # remember to set the busses
     inputs.hardware.nixosModules.common-pc-ssd
@@ -31,7 +31,7 @@
     enable = true;
     useOSProber = true;
     efiSupport = true;
-    devices = [ "nodev" ];
+    devices = ["nodev"];
   };
 
   # Fixing time discrepancy between nixos and windows
@@ -60,12 +60,12 @@
     LC_TELEPHONE = "fr_FR.UTF-8";
     LC_TIME = "fr_FR.UTF-8";
   };
- 
+
   # TODO Move into home manager
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
   };
-  
+
   # For some reason, xwayland.enable = true; does not work when usong Home-Manager
   programs.hyprland.xwayland.enable = true;
   # Configure keymap in X11
@@ -75,7 +75,7 @@
   };
 
   # Configure console keymap
-  console.keyMap = "fr"; 
+  console.keyMap = "fr";
 
   # Enable dconf for GTK apps (blueman-services mainly)
   programs.dconf.enable = true;
@@ -84,7 +84,7 @@
 
   # Enable Firefox
   programs.firefox.enable = true;
-  
+
   # List packages installed in system profile. To search, run:
   environment.systemPackages = with pkgs; [
     # Both of these are activated and configured via HM
@@ -95,7 +95,7 @@
 
   # For cachix to work
   # nix.settings.trusted-users = ["root" "basti1"];
- 
+
   services.udisks2.enable = true;
   # automount usb drives
 
@@ -133,7 +133,7 @@
   };
   hardware.nvidia.open = true;
   hardware.nvidia.prime = {
-  #To find the busses use the command *nix shell nixpkgs#pciutils -c lspci | grep ' VGA '*
+    #To find the busses use the command *nix shell nixpkgs#pciutils -c lspci | grep ' VGA '*
     intelBusId = "PCI:0:2:0";
     nvidiaBusId = "PCI:1:0:0";
   };

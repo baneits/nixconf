@@ -14,8 +14,5 @@
     # Go to working folder
     cdn = "cd ~/nixconf && yazi";
     cdu = "cd ~/Documents/USN/2.Data_Science/10.Project/data_science_course";
-    
-
-
   };
 }

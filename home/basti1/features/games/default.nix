@@ -1,6 +1,6 @@
 {
-  pkgs, 
-  config, 
+  pkgs,
+  config,
   ...
 }: {
   imports = [
@@ -8,6 +8,4 @@
     ./prism-launcher.nix
     ./mangohud.nix
   ];
-
-
 }

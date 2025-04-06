@@ -4,10 +4,9 @@
   outputs,
   ...
 }: {
-  imports =
-    [
-      ./steam-hardware.nix
-    ];
+  imports = [
+    ./steam-hardware.nix
+  ];
 
   nixpkgs = {
     # overlays = builtins.attrValues outputs.overlays;
@@ -15,5 +14,4 @@
       allowUnfree = true;
     };
   };
-
 }

@@ -5,7 +5,6 @@
   outputs,
   ...
 }: {
-
   imports = [
     ../features/cli
   ];
@@ -48,7 +47,7 @@
   programs = {
     home-manager.enable = true;
   };
-  
+
   # For some reason there is always 1 news that is left unread, this line serve to make HM news shut up
   news.display = "silent";
 }

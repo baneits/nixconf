@@ -1,9 +1,8 @@
 {
-  programs.zathura = 
-  {
+  programs.zathura = {
     enable = true;
-    mappings ={
-      "<C-i>" = "recolor"; 
+    mappings = {
+      "<C-i>" = "recolor";
     };
 
     options = {

@@ -4,7 +4,6 @@
   ...
 }: {
   wayland.windowManager.hyprland.settings = {
-
     "$mainMod" = "SUPER";
 
     bindm = [
@@ -42,17 +41,17 @@
         "$mainMod, Q, exec, kitty"
         "$mainMod, C, killactive"
         "$mainMod,M,exit"
-	      "$mainMod SHIFT, F, togglefloating"
-	      "$mainMod, P, pseudo" # dwindle
-	      "$mainMod, J, togglesplit" # dwindle
-	
-	      # reload waybar
-	      "$mainMod SHIFT, w, exec, pkill waybar && waybar" 
+        "$mainMod SHIFT, F, togglefloating"
+        "$mainMod, P, pseudo" # dwindle
+        "$mainMod, J, togglesplit" # dwindle
 
-	      # Launch application with rofi
-	      "$mainMod, S, exec, rofi -show drun -show-icons"
+        # reload waybar
+        "$mainMod SHIFT, w, exec, pkill waybar && waybar"
 
-	      "$mainMod ,f,fullscreen,1"
+        # Launch application with rofi
+        "$mainMod, S, exec, rofi -show drun -show-icons"
+
+        "$mainMod ,f,fullscreen,1"
 
         #"$mainMod ,minus,splitratio,-0.25"
         #"$mainMod SHIFT,minus,splitratio,-0.3333333"
@@ -68,14 +67,14 @@
         #"$mainMod ,u,togglespecialworkspace"
         #"$mainMod SHIFT,u,movetoworkspacesilent,special"
 
-	      "$mainMod, mouse_down, workspace, e+1"
-	      "$mainMod, mouse_up, workspace, e-1"
+        "$mainMod, mouse_down, workspace, e+1"
+        "$mainMod, mouse_up, workspace, e-1"
       ]
       ++
       # Change workspace
       (lib.mapAttrsToList (key: n: "$mainMod ,${key},workspace,${n}") workspaces)
       ++
-      # Move active window to workspace 
+      # Move active window to workspace
       (lib.mapAttrsToList (key: n: "$mainMod SHIFT,${key},movetoworkspacesilent,${n}") workspaces)
       ++
       # Move focus
@@ -98,24 +97,24 @@
           key: direction: "$mainMod ALT SHIFT,${key},movecurrentworkspacetomonitor,${direction}"
         )
         directions);
-      
-      bindl = [
-        # requires playerctl
-        # "XF86AudioNext, exec, playerctl next"
-        # "XF86AudioPause, exec, playerctl play-pause"
-        # "XF86AudioPlay, exec, playerctl play-pause"
-	      # "XF86AudioPrev, exec, playerctl previous"
-      ];
-      
-      # Laptop multimedia keys for volume and LCD Brightness
-      bindel = [
-        # Volume
-        ",XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+" 
-        ",XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-        ",XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-        # Brightness control (only works if the system has brightnessctl)
-	      ",XF86MonBrightnessUp, exec, brightnessctl s 5%+"
-        ",XF86MonBrightnessDown, exec, brightnessctl s 5%-" 
-      ];
+
+    bindl = [
+      # requires playerctl
+      # "XF86AudioNext, exec, playerctl next"
+      # "XF86AudioPause, exec, playerctl play-pause"
+      # "XF86AudioPlay, exec, playerctl play-pause"
+      # "XF86AudioPrev, exec, playerctl previous"
+    ];
+
+    # Laptop multimedia keys for volume and LCD Brightness
+    bindel = [
+      # Volume
+      ",XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
+      ",XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+      ",XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+      # Brightness control (only works if the system has brightnessctl)
+      ",XF86MonBrightnessUp, exec, brightnessctl s 5%+"
+      ",XF86MonBrightnessDown, exec, brightnessctl s 5%-"
+    ];
   };
 }

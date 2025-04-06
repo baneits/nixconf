@@ -13,7 +13,7 @@
       enabled_layouts = "Tall";
       background_opacity = 0.75;
     };
-    
+
     keybindings = {
       # Move to the right window
       "alt+right" = "next_window";

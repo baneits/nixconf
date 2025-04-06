@@ -1,23 +1,18 @@
-{
-  pkgs,
-  ...
-}:{
+{pkgs, ...}: {
   home.sessionVariables.EDITOR = "nvim";
 
   programs.neovim = {
-    
     enable = true;
-    
+
     viAlias = true;
     vimAlias = true;
 
     extraPackages = with pkgs; [
-      lua-language-server  
+      lua-language-server
       nixd
       pyright
       rust-analyzer
     ];
-    
 
     plugins = with pkgs.vimPlugins; [
       # Theme
@@ -31,13 +26,13 @@
         type = "lua";
         config = "${builtins.readFile ./plugin/telescope.lua}";
       }
-      
+
       {
         plugin = nvim-lspconfig;
         type = "lua";
         config = "${builtins.readFile ./plugin/lsp.lua}";
       }
-      
+
       # Autocompletion
       {
         plugin = nvim-cmp;
@@ -54,22 +49,21 @@
 
       # QoL
       undotree
-      
+
       # Treesitter code highlighting packages
       {
-        plugin = (nvim-treesitter.withPlugins (p: [
+        plugin = nvim-treesitter.withPlugins (p: [
           p.tree-sitter-nix
           p.tree-sitter-vim
           p.tree-sitter-bash
           p.tree-sitter-lua
           p.tree-sitter-python
           p.tree-sitter-rust
-        ]));
+        ]);
         type = "lua";
         config = "${builtins.readFile ./plugin/treesitter.lua}";
       }
       playground # test treesitter
-
     ];
     #    extraConfig = ''
     #      "Tabs
@@ -83,8 +77,8 @@
     #      '';
 
     extraLuaConfig = ''
-    	${builtins.readFile ./options.lua}
-    	${builtins.readFile ./remap.lua}
+      ${builtins.readFile ./options.lua}
+      ${builtins.readFile ./remap.lua}
     '';
   };
 }

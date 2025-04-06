@@ -1,16 +1,14 @@
 {
-  config, 
+  config,
   inputs,
   pkgs,
   ...
-}: 
-let 
+}: let
   # change "username" accordingly
   username = "basti1";
 in {
-  
   imports = [
-   ../defaultUser.nix
+    ../defaultUser.nix
   ];
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
@@ -20,11 +18,11 @@ in {
     shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
-      "wheel" 
+      "wheel"
     ];
     packages = [pkgs.home-manager];
   };
-  
+
   # Uncomment this line and the one in defaultUser.nix to use home-manager as a NixOS module
   # home-manager.users.${username} = import ../../../../home/${username}/${config.networking.hostName}.nix;
 
