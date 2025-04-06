@@ -1,291 +1,306 @@
 {
   pkgs,
-  config,
   lib,
   ...
-}: let
-  commonDeps = with pkgs; [coreutils gnugrep systemd];
-  # Function to simplify making waybar outputs
-  mkScript = {
-    name ? "script",
-    deps ? [],
-    script ? "",
-  }:
-    lib.getExe (pkgs.writeShellApplication {
-      inherit name;
-      text = script;
-      runtimeInputs = commonDeps ++ deps;
-    });
-  # end mkScript
-  
-in {
-
+}: {
   programs.waybar = {
     enable = true;
     settings = {
       mainbar = {
-        # layer = "top";
+        # Settings for the position of the bar
+        layer = "top";
         position = "top";
-        # mod = "dock";
+
+        # Settings for the spacing
+        spacing = 2; # Gaps between modules (4px)
+				margin-left = 10;
+				margin-right = 10;
+				margin-top = 7;
+				margin-bottom = 0;
+
         exclusive = true;
         passthrough = false;
         gtk-layer-shell = true;
-        height = 0;
+
         modules-left = [
-	        "hyprland/workspaces"
+          "hyprland/workspaces"
+          "mpris"
 	      ];
         modules-center = [
-          # "custom/hostname"
-	        "cpu"
-	        "memory"
 	        "clock"
 	      ];      
         modules-right = [
-          "tray"
-	        "network"
+          "idle_inhibitor"
+          "cpu"
+          "memory"
 	        "pulseaudio"
+          "backlight"
+	        "network"
+          "bluetooth"
 	        "battery"
+          "tray"
         ];
 
-        clock = {
-	        interval = 1;	
-          format = "  {:%d/%m  %R}";
-          tooltip-format = "
-	          <big>{:%Y %B}</big>
-	          <tt><small>{calendar}</small></tt>";
-        };
+        # Individual modules
 
-        cpu = {
+				cpu = {
 	        format = " {usage}%";
+          tooltip = true;
+          on-click = "kitty btop &"; # requires btop
 	      };
-
-	      memory = {
-	        interval = 5;
+				memory = {
 	        format = " {}%";
+          tooltip = true;
+          # on-click = "";
 	      };
-
-        "hyprland/workspaces" = {
-          disable-scroll = true;
-          all-outputs = true;
-          on-click = "activate";
-          format = " {name} {icon} ";
-          on-scroll-up = "hyprctl dispatch workspace e+1";
-          on-scroll-down = "hyprctl dispatch workspace e-1";
-          format-icons = {
-            "1" = "";
-            "2" = "";
-            "3" = "";
-            "4" = "";
-            "5" = "";
-            "6" = "";
-            "7" = "";
-	        };
-        };
-        tray = {
-          icon-size = 13;
-          spacing = 10;
-        };
 	      battery = {
-          interval = 10;
-          format-icons = [
-            "󰁺"
-            "󰁻"
-            "󰁼"
-            "󰁽"
-            "󰁾"
-            "󰁿"
-            "󰂀"
-            "󰂁"
-            "󰂂"
-            "󰁹"
-          ];
+          states = {
+            warning = 30;
+            critical = 20;
+          };
+          format-icons = ["󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹"];
           format = "{icon} {capacity}%";
           format-charging = "󰂄 {capacity}%";
-          onclick = "";
         };
-	      "custom/hostname" = {
-          exec = mkScript {script = ''
-            echo "$USER@$HOSTNAME"
-          '';};
-          on-click = mkScript {script = ''
-            systemctl --user restart waybar
-          '';};
+        mpris = {
+        	interval = 10;
+        	format = "{player_icon}";
+        	format-paused = "{status_icon} <i>{dynamic}</i>";
+        	on-click-middle = "playerctl play-pause";
+        	on-click = "playerctl previous";
+        	on-click-right = "playerctl next";
+        	scroll-step = 5.0;
+        	on-scroll-up = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
+        	on-scroll-down = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+";
+        	smooth-scrolling-threshold = 1;
+        	player-icons = {
+        		chromium = "";
+        		default = "";
+        		firefox = "";
+        		kdeconnect = "";
+        		mopidy = "";
+        		mpv = "󰐹";
+        		spotify = "";
+        		vlc = "󰕼";
+        	};
+        	status-icons = {
+        		paused = "󰐎";
+        		playing = "";
+        		stopped = "";
+        	};
+          # ignored-players = ["firefox"];
+        	max-length = 30;
+        };
+        
+        "hyprland/workspaces" = {
+          all-outputs = true;
+          format = "{name}";
+          format-icons = {
+            default = ""; 
+            active = "";
+          };
+          on-click = "activate";
+          on-scroll-up = "hyprctl dispatch workspace e+1";
+          on-scroll-down = "hyprctl dispatch workspace e-1";
+        };
+
+
+        idle_inhibitor = {
+          format = "{icon} ";
+          format-icons = {
+            activated = "";
+            deactivated = "";
+          };
         };
 	      pulseaudio = {
-          format-source = "󰍬 {volume}%";
-          format-source-muted = "󰍭 0%";
-          format = "{icon} {volume}% {format_source}";
-          format-muted = "󰸈 0% {format_source}";
+          format = "{icon} {volume}%";
+          format-muted = "󰸈 0%";
+          format-bluetooth = "{icon} {volume}%  {format_source}";
+          format-bluetooth-muted = " {icon} {format_source}";
+          format-source = " {volume}%";
+          format-source-muted = "";
           format-icons = {
-            default = [
-              "󰕿"
-              "󰖀"
-              "󰕾"
-            ];
+            headphone = "";
+            default = ["󰕿" "󰖀" "󰕾"];
           };
           on-click = lib.getExe pkgs.pavucontrol;
         };
-	      network = {
-          interval = 3;
-          format-wifi = "   {essid}";
-          format-ethernet = "󰈁 Connected";
-          format-disconnected = "";
-          tooltip-format = ''
-            {ifname}
-            {ipaddr}/{cidr}
-            Up: {bandwidthUpBits}
-            Down: {bandwidthDownBits}'';
+        "pulseaudio#microphone" = {
+        	format = "{format_source}";
+        	format-source = " {volume}%";
+        	format-source-muted = "";
+        	on-click = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
+        	on-click-right = "${lib.getExe pkgs.pavucontrol}-t 4";
+        	on-scroll-up = "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%-";
+        	on-scroll-down = "wpctl set-volume @DEFAULT_AUDIO_SOURCE@ 5%+";
+        	tooltip-format = "{source_desc} | {source_volume}%";
+        	scroll-step = 5;
+        };
+        backlight = {
+        	interval = 2;
+        	align = 0;
+        	rotate = 0;
+        	format = "{icon} {percent}%";
+          format-icons = ["" "" "" "" "" "" "" "" "" "" "" "" "" "" ""];
+        	tooltip-format = "backlight {percent}%";
+        	icon-size = 10;
+        	on-scroll-up = "brightnessctl s +5%";
+        	on-scroll-down = "brightnessctl s 5%-";
+        	smooth-scrolling-threshold = 1;
+        };
+        network = {
+        	format = "{ifname}";
+        	format-wifi = "{icon} ";
+        	format-ethernet = "󰌘";
+        	format-disconnected = "󰌙";
+        	format-linked = "󰈁 {ifname} (No IP)";
+        	tooltip-format-wifi = "{essid} {icon} {signalStrength}%";
+        	tooltip-format-ethernet = "{ifname} 󰌘";
+        	tooltip-format-disconnected = "󰌙 Disconnected";
+        	max-length = 30;
+        	format-icons = ["󰤯" "󰤟" "󰤢" "󰤥" "󰤨"];
+        	on-click-right = "kitty nmtui &";
+        };
+        bluetooth = {
+        	format = "";
+        	format-disabled = "󰂳";
+        	format-connected = "󰂱 {num_connections}";
+        	tooltip-format = " {device_alias}";
+        	tooltip-format-connected = "{device_enumerate}";
+        	tooltip-format-enumerate-connected = " {device_alias} 󰂄{device_battery_percentage}%";
+        	tooltip = true;
+        	on-click = "blueberry"; # requires blueberry
+        };
+				tray = {
+          icon-size = 20;
+          spacing = 4;
+        };
+        clock = {
+	        interval = 1;	
+					tooltip = true;
+          format = "{:%H:%M}";
+          tooltip-format = ''<tt><small>{calendar}</small></tt>'';
+          calendar = {
+            mode = "month";
+            "mode-mon-col" = 3;
+            "weeks-pos" = "right";
+            "on-scroll" = 1;
+            format = {
+              months = "<span color='#ffead3'><b><big>{}</big></b></span>";
+              weeks = "<span color='#99ffdd'><b>W{}</b></span>";
+              weekdays = "<span color='#ffcc66'><b>{}</b></span>";
+              today = "<span color='#ff6699'><b>{}</b></span>";
+            };
+          };
         };
       };
     };
 
     style = ''
-      @define-color background-darker rgba(30, 31, 41, 230);
-      @define-color background #282a36;
-      @define-color selection #44475a;
-      @define-color foreground #f8f8f2;
-      @define-color comment #6272a4;
-      @define-color cyan #8be9fd;
-      @define-color green #50fa7b;
-      @define-color orange #ffb86c;
-      @define-color pink #ff79c6;
-      @define-color purple #bd93f9;
-      @define-color red #ff5555;
-      @define-color yellow #f1fa8c;
+      @define-color maroon #eba0ac;
+      @define-color teal #94e2d5;
+      @define-color brown #561508;
 
       * {
-          border: none;
-          border-radius: 0;
           font-family: FiraCode Nerd Font;
+          font-size: 15px;
           font-weight: bold;
-          font-size: 14px;
-          min-height: 0;
       }
 
       window#waybar {
-          background: rgba(21, 18, 27, 0);
-          color: #cdd6f4;
-      }
-
-      tooltip {
-          background: #1e1e2e;
-          border-radius: 10px;
+          background: transparent; 
+          color: @teal;
+          border-radius: 7rem;
           border-width: 2px;
           border-style: solid;
-          border-color: #11111b;
+          border-color: @teal;
+      }
+      window#waybar.empty #window {
+          background-color: transparent;
+          padding: 0px;
+          border: 0px;
+      }
+
+		/* -----------------------------------------------------
+		 * Workspaces
+		 * ----------------------------------------------------- */
+
+      #workspaces {
+          border-radius: 7rem;
+          background-color: transparent;
       }
 
       #workspaces button {
-          padding: 5px;
-          color: #313244;
-          margin-right: 5px;
+          color: @teal;
+          border-radius: 7rem;
       }
 
       #workspaces button.active {
-          color: #11111b;
-          background: #a6e3a1;
-          border-radius: 10px;
-      }
-
-      #workspaces button.focused {
-          color: #a6adc8;
-          background: #eba0ac;
-          border-radius: 10px;
-      }
-
-      #workspaces button.urgent {
-          color: #11111b;
-          background: #a6e3a1;
-          border-radius: 10px;
+          color: @brown;
+          background-color: @teal;
+          border-radius: 7rem;
       }
 
       #workspaces button:hover {
-          background: #11111b;
-          color: #cdd6f4;
-          border-radius: 10px;
+          color: @brown;
+          background: none;
+          border-radius: 7rem;
       }
 
-      #cpu,
-      #memory,
-      #custom-hostname,
-      #window,
-      #clock,
-      #battery,
-      #pulseaudio,
-      #network,
-      #workspaces,
-      #tray,
-      #backlight {
-          background: #1e1e2e;
-          padding: 0px 10px;
-          margin: 3px 0px;
-          margin-top: 10px;
-          border: 1px solid #181825;
-      }
-      
-      #cpu # memory {
-	  margin-right: 0.05em;
-	  margin-left: 0.55em;
-      }
-      
-      #custom-hostname {
-          color: #f9e2af;
-          padding-right: 1em;
-          padding-left: 1em;
-          margin-left: 0;
-          border-radius: 0.5em;
+
+    /* -----------------------------------------------------
+		 * Modules
+		 * ----------------------------------------------------- */
+        #cpu,
+        #memory,
+        #battery,
+        #power-profiles-daemon,
+        #idle_inhibitor,
+        #pulseaudio,
+        #backlight,
+        #network,
+        #bluetooth,
+        #tray,
+        #clock,
+        #mpd {
+        	background-color: transparent;
+            padding: 0 10px;
+            border-radius: 7rem;
+            /*border-width: 2px;
+            border-style: solid;
+            border-color: @teal;*/
         }
 
-      #tray {
-          border-radius: 10px;
-          margin-right: 10px;
-      }
+        #cpu:hover,
+        #memory:hover,
+        #battery:hover,
+        #power-profiles-daemon:hover,
+        #idle_inhibitor:hover,
+        #pulseaudio:hover,
+        #backlight:hover,
+        #network:hover,
+        #bluetooth:hover,
+        #tray:hover,
+        #clock:hover,
+        #mpd:hover {
+            background-color: @maroon;
+            color: @brown;
+        }
+ 
+        #mpris {
+        	border-radius: 7rem;
+        	background-color: transparent;
+        	padding: 0 10px;
+        	/*border-width: 2px;
+        	border-style: solid;
+        	border-color: @teal;*/
+        }
+        #mpris:hover {
+            background-color: @maroon;
+            color: @brown;
+        }
+        
 
-      #workspaces {
-          background: #1e1e2e;
-          border-radius: 10px;
-          margin-left: 10px;
-          padding-right: 0px;
-          padding-left: 5px;
-      }
-
-      #window {
-          border-radius: 10px;
-          margin-left: 60px;
-          margin-right: 60px;
-      }
-
-      #clock {
-          color: #fab387;
-          padding-right: 1em;
-          padding-left: 1em;
-          border-radius: 0.5em;
-      }
-
-      #network {
-          color: #f9e2af;
-          border-left: 0px;
-          border-right: 0px;
-      }
-
-      #pulseaudio {
-          color: #89b4fa;
-          border-left: 0px;
-          border-right: 0px;
-      }
-
-      #pulseaudio.microphone {
-          color: #cba6f7;
-          border-left: 0px;
-          border-right: 0px;
-      }
-
-      #battery {
-          color: #a6e3a1;
-          border-radius: 0 10px 10px 0;
-          margin-right: 10px;
-          border-left: 0px;
-      }
-      '';
+    '';
   };
 }

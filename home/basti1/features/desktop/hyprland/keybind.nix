@@ -47,12 +47,12 @@
 	      "$mainMod, J, togglesplit" # dwindle
 	
 	      # reload waybar
-	      "$mainMod SHIFT, w, exec, systemctl --user restart waybar"
+	      "$mainMod SHIFT, w, exec, pkill waybar && waybar" 
 
 	      # Launch application with rofi
 	      "$mainMod, S, exec, rofi -show drun -show-icons"
 
-	      #"$mainMod ,f,fullscreen,1"
+	      "$mainMod ,f,fullscreen,1"
 
         #"$mainMod ,minus,splitratio,-0.25"
         #"$mainMod SHIFT,minus,splitratio,-0.3333333"
@@ -109,7 +109,7 @@
       
       # Laptop multimedia keys for volume and LCD Brightness
       bindel = [
-        # volume
+        # Volume
         ",XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+" 
         ",XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
         ",XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"

@@ -1,0 +1,248 @@
+{
+  pkgs,
+  lib,
+  ...
+}: {
+  programs.waybar = {
+    enable = true;
+    settings = {
+      mainbar = {
+        layer = "top";
+        position = "top";
+        spacing = 2; # Gaps between modules (4px)
+				margin-left = 10;
+				margin-right = 10;
+				margin-top = 7;
+				margin-bottom = 0;
+
+        exclusive = true;
+        passthrough = false;
+        gtk-layer-shell = true;
+
+        modules-left = [
+	        "hyprland/workspaces"
+          # "mpris" # One day I will look into it
+	      ];
+        modules-center = [
+          "cpu"
+          "memory"
+	        "clock"
+	      ];      
+        modules-right = [
+          "tray"
+	        "network"
+	        "pulseaudio"
+	        "battery"
+        ];
+
+        # Individual modules (ordered alphabetically)
+
+				cpu = {
+	        format = " {usage}%";
+	      };
+	      
+				memory = {
+	        interval = 5;
+	        format = " {}%";
+	      };
+        
+				tray = {
+          icon-size = 13;
+          spacing = 10;
+        };
+
+        "hyprland/workspaces" = {
+          all-outputs = true;
+          format = "{icon}";
+          format-icons = {
+            default = ""; 
+            active = "";
+          };
+          on-click = "activate";
+          on-scroll-up = "hyprctl dispatch workspace e+1";
+          on-scroll-down = "hyprctl dispatch workspace e-1";
+        };
+
+	      network = {
+          interval = 3;
+          format-wifi = " ";
+          format-ethernet = "󰈁 ";
+          format-disconnected = "";
+          tooltip-format-wifi = "{essid}";
+          tooltip-format-disconnected = "Disconnected";
+        };
+
+	      pulseaudio = {
+          format-source = "󰍬";
+          format-source-muted = "󰍭";
+          format = "{icon} {volume}% {format_source}";
+          format-muted = "󰸈 0%";
+          format-icons = {
+            default = [
+              "󰕿"
+              "󰖀"
+              "󰕾"
+            ];
+          };
+          on-click = lib.getExe pkgs.pavucontrol;
+        };
+
+        clock = {
+	        interval = 1;	
+					tooltip = true;
+          format = "{:%H:%M}";
+          tooltip-format = ''<tt><small>{calendar}</small></tt>'';
+          calendar = {
+            mode = "month";
+            "mode-mon-col" = 3;
+            "weeks-pos" = "right";
+            "on-scroll" = 1;
+            format = {
+              months = "<span color='#ffead3'><b><big>{}</big></b></span>";
+              weeks = "<span color='#99ffdd'><b>W{}</b></span>";
+              weekdays = "<span color='#ffcc66'><b>{}</b></span>";
+              today = "<span color='#ff6699'><b>{}</b></span>";
+            };
+          };
+        };
+
+	      battery = {
+          interval = 10;
+          states = {
+            good = 95;
+            warning = 30;
+            critical = 20;
+          };
+          format-icons = [
+            "󰁺"
+            "󰁻"
+            "󰁼"
+            "󰁽"
+            "󰁾"
+            "󰁿"
+            "󰂀"
+            "󰂁"
+            "󰂂"
+            "󰁹"
+          ];
+          format = "{icon} {capacity}%";
+          format-charging = "󰂄 {capacity}%";
+        };
+      };
+    };
+
+    style = ''
+      * {
+          font-family: FiraCode Nerd Font;
+					font-weight: bold;
+          font-size: 15px;
+      }
+
+      window#waybar {
+          background: #0F0F17; 
+          border: 3px solid rgba(255, 255, 255, 0.1);
+          border-radius: 10px;
+      }
+
+		/* -----------------------------------------------------
+		 * Workspaces
+		 * ----------------------------------------------------- */
+
+      #workspaces {
+          background: rgba(23, 23, 23, 0.0);
+          color: #888789;
+          border-radius: 9px;
+          transition: 0.2s ease;
+          padding-right: 4px;
+          padding-left: 4px;
+          padding-top: 1px;
+      }
+
+      #workspaces button {
+          background: rgba(23, 23, 23, 0.0);
+          color: #A1BDCE;
+          border-radius: 9px;
+          transition: 0.2s ease;
+          padding-right: 4px;
+          padding-left: 4px;
+      }
+
+      #workspaces button.active {
+          color: #A1BDCE;
+          transition: all 0.3s ease;
+          padding-right: 4px;
+          padding-left: 4px;
+      }
+
+      #workspaces button:hover {
+          background: none;
+          color: #72D792;
+          animation: ws_hover 20s ease-in-out 1;
+          transition: all 0.5s cubic-bezier(.55,-0.68,.48,1.682);
+      }
+
+
+    /* -----------------------------------------------------
+		 * Modules
+		 * ----------------------------------------------------- */
+ 
+      #memory,
+      #cpu  {
+          color: #915CAF;
+          background: rgba(23, 23, 23, 0.0);
+          padding-right: 0px;
+          padding-left: 10px
+      }
+
+      #network{
+          color: #A1BDCE;
+          padding-right: 6px;
+          padding-left: 6px
+      }
+
+      #tray {
+          padding-right: 4px;
+          padding-left: 4px
+      }
+
+      #clock {
+          color: #A1BDCE;
+          background: rgba(23, 23, 23, 0.0);
+          opacity: 1;
+          margin: 3px 0px 0px 0px;
+          padding-left: 10px;
+          padding-right: 10px;
+          border: none;
+      }
+
+      #pulseaudio {
+          color: #6F8FDB;
+          background:  rgba(22, 19, 32, 0.0);
+          padding-left: 4px;
+          padding-right: 4px;
+      }
+
+      #battery {
+          background: rgba(23, 23, 23, 0.0);
+          color: #a6d189;
+          padding-left: 4px;
+          padding-right: 4px;
+          margin-right: 10px;
+      }
+
+		/* -----------------------------------------------------
+		 * Tooltips
+		 * ----------------------------------------------------- */
+
+      tooltip {
+          background: #171717;
+          color: #A1BDCE;
+          font-size: 13px;
+          border-radius: 7px;
+          border: 2px solid #101a24;
+      }
+
+
+    '';
+  };
+}

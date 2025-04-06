@@ -2,7 +2,6 @@
   pkgs, 
   config, 
   lib, 
-  outputs, 
   ... 
 }: {
   imports = [
@@ -31,11 +30,10 @@
     xwayland.enable = true;
     settings = {
       exec-once = [
-	      "waybar "
         "swww init"
         "udiskie"
         "nm-applet --indicator"
-	      "blueman-applet"
+	      "waybar"
       ];
       
       # For monitor config see https://wiki.hyprland.org/Configuring/Monitors/
@@ -46,8 +44,8 @@
       ];
 
       env = [
-        "XCURSOR_SIZE, 24"
-	      "HYRPCURSOR_SIZE, 24"
+        # "XCURSOR_SIZE, 24"
+        # "HYRPCURSOR_SIZE, 24"
         # For screenshots default folder
         "XDG_SCREENSHOTS_DIR,$HOME/Pictures/screenshots"
         "GDK_DISABLE, vulkan" # for pavucontrol to not crash on launch
@@ -127,7 +125,7 @@
       device = [
         {
           name = "logitech-ergo-m575";
-          sensitivity = 0.5;
+          sensitivity = 0.7;
         }
       ];
 

@@ -7,7 +7,6 @@
     ./waybar.nix
     ./swayidle.nix
     ./swaylock.nix
-		./wlogout.nix
   ];
 
   xdg.mimeApps.enable = true;
