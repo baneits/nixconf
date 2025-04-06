@@ -1,12 +1,12 @@
 {
-  config, 
+  config,
   lib,
   pkgs,
-  ... 
+  ...
 }: {
   imports = [
     ./common
-    
+
     ./features/nvim
     ./features/desktop/hyprland
     ./features/games
@@ -16,14 +16,14 @@
     ./features/yazi.nix
     ./features/zathura.nix
   ];
-  
+
   home = {
     username = lib.mkDefault "basti1";
     homeDirectory = lib.mkDefault "/home/${config.home.username}";
   };
-  
+
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
-  home.stateVersion = "23.11"; 
+  home.stateVersion = "23.11";
 
   # Add stuff
   home.packages = with pkgs; [
@@ -35,8 +35,15 @@
     libreoffice
 
     alejandra
+
+    keepassxc
+    teams-for-linux
+    zoom-us
+
+    blueberry # Bluetooth interface
   ];
-  
+
+  programs.brave.enable = true;
 
   services.udiskie.enable = true;
 
