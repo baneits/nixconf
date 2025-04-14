@@ -15,5 +15,6 @@
     eza # Better ls
     fd # Better find
     ripgrep # Better grep
+    bat # Better cat
   ];
 }

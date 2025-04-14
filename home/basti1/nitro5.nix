@@ -11,7 +11,6 @@
     ./features/desktop/hyprland
     ./features/games
 
-    ./features/latex.nix
     ./features/xdg.nix
     ./features/yazi.nix
     ./features/zathura.nix
@@ -38,7 +37,7 @@
 
     keepassxc
     teams-for-linux
-    zoom-us
+    whatsapp-for-linux
 
     blueberry # Bluetooth interface
   ];

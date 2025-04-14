@@ -18,10 +18,9 @@
     ../common/optional/greetd.nix
     # ../common/optional/mysql.nix # for DataBases lecture
     ../common/optional/pipewire.nix
-    ../common/optional/vbox.nix
+    ../common/optional/virtualisation.nix
     ../common/optional/wine.nix
 
-    # for cachix
     ./cachix.nix
   ];
 
