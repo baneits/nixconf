@@ -4,7 +4,7 @@ local luasnip = require('luasnip')
 local select_opts = {behavior = cmp.SelectBehavior.Select}
 
 cmp.setup ({
-  mapping = cmp.mapping.preset.insert ({
+  mapping = cmp.mapping.preset.insert({
 
     -- Move between the choices
     ['<Up>'] = cmp.mapping.select_prev_item(select_opts),
@@ -19,7 +19,6 @@ cmp.setup ({
 
     -- Abort completion
     ['<C-e>'] = cmp.mapping.abort(),
-
 
     -- Confirm selection
     ['<C-y>'] = cmp.mapping.confirm({select = true}),
@@ -80,3 +79,6 @@ cmp.setup ({
     {name = 'luasnip', keyword_length = 2},
   }),
 })
+
+require('luasnip.loaders.from_vscode').lazy_load()
+luasnip.config.setup {}
