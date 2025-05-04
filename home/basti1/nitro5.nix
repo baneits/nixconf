@@ -33,13 +33,11 @@
     swww
     libreoffice
 
-    alejandra
-
     keepassxc
-    teams-for-linux
-    whatsapp-for-linux
 
     blueberry # Bluetooth interface
+
+    yt-dlp
   ];
 
   programs.brave.enable = true;
@@ -71,4 +69,13 @@
   #
   #  /etc/profiles/per-user/basti1/etc/profile.d/hm-session-vars.sh
   #
+
+  programs.obs-studio = {
+    enable = true;
+    plugins = with pkgs.obs-studio-plugins; [
+      wlrobs
+      obs-backgroundremoval
+      obs-pipewire-audio-capture
+    ];
+  };
 }
