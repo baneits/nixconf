@@ -32,12 +32,14 @@
     xdg-utils
     swww
     libreoffice
+    vlc
 
     keepassxc
 
     blueberry # Bluetooth interface
 
-    yt-dlp
+    yt-dlp # For downloading musics
+    easytag # GUI to edit musics metadata
   ];
 
   programs.brave.enable = true;

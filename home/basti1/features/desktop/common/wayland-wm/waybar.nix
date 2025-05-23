@@ -24,7 +24,6 @@
 
         modules-left = [
           "hyprland/workspaces"
-          "mpris"
         ];
         modules-center = [
           "clock"
@@ -61,35 +60,6 @@
           format-icons = ["󰁺" "󰁻" "󰁼" "󰁽" "󰁾" "󰁿" "󰂀" "󰂁" "󰂂" "󰁹"];
           format = "{icon} {capacity}%";
           format-charging = "󰂄 {capacity}%";
-        };
-        mpris = {
-          interval = 10;
-          format = "{player_icon}";
-          format-paused = "{status_icon} <i>{dynamic}</i>";
-          on-click-middle = "playerctl play-pause";
-          on-click = "playerctl previous";
-          on-click-right = "playerctl next";
-          scroll-step = 5.0;
-          on-scroll-up = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
-          on-scroll-down = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+";
-          smooth-scrolling-threshold = 1;
-          player-icons = {
-            chromium = "";
-            default = "";
-            firefox = "";
-            kdeconnect = "";
-            mopidy = "";
-            mpv = "󰐹";
-            spotify = "";
-            vlc = "󰕼";
-          };
-          status-icons = {
-            paused = "󰐎";
-            playing = "";
-            stopped = "";
-          };
-          # ignored-players = ["firefox"];
-          max-length = 30;
         };
 
         "hyprland/workspaces" = {
