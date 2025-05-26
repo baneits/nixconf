@@ -40,6 +40,8 @@
 
     yt-dlp # For downloading musics
     easytag # GUI to edit musics metadata
+
+    localsend
   ];
 
   programs.brave.enable = true;
