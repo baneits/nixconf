@@ -1,14 +1,12 @@
-{
-  pkgs,
-  config,
-  ...
-}: {
+{pkgs, ...}: {
   home.packages = with pkgs; [
-    fira-code
-    fira-code-symbols
-    fira-code-nerdfont
     font-manager
-    font-awesome_5
+
+    nerd-fonts.fira-mono
+    nerd-fonts.fira-code
+    nerd-fonts.symbols-only
+
+    # Noto fonts are for foreign fonts (arabic, japanese, etc)
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif

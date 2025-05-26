@@ -1,7 +1,6 @@
-{pkgs, ...}: {
+{
   security.rtkit.enable = true;
-  hardware.pulseaudio.enable = false;
-  hardware.pulseaudio.package = pkgs.pulseaudioFull;
+  services.pulseaudio.enable = false;
   services.pipewire = {
     enable = true;
     alsa.enable = true; # Makes pipewire the primary sound server

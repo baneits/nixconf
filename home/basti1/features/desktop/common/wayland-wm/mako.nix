@@ -1,6 +1,8 @@
 {
   services.mako = {
     enable = true;
-    defaultTimeout = 10000; # Timeout in miliseconds
+    settings = {
+      default-timeout = 10000; # Timeout in miliseconds
+    };
   };
 }

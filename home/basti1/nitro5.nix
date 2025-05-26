@@ -42,6 +42,7 @@
     easytag # GUI to edit musics metadata
 
     localsend
+    alacritty
   ];
 
   programs.brave.enable = true;
