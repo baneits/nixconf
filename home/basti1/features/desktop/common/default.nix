@@ -7,7 +7,7 @@
     ./font.nix
     ./pavucontrol.nix
     ./playerctl.nix
-    ./qt.nix
+    # ./qt.nix
     ./vesktop.nix
   ];
 

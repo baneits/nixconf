@@ -8,6 +8,7 @@
     ./../common
     ./../common/wayland-wm
 
+    ./autostart-tty1.nix
     ./keybind.nix
   ];
 
