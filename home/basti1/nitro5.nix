@@ -46,6 +46,7 @@
   ];
 
   programs.brave.enable = true;
+  programs.google-chrome.enable = true; # exclusively to play GBF (give it a try if you love to grind)
 
   services.udiskie.enable = true;
 
