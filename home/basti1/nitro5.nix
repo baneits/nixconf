@@ -43,6 +43,8 @@
 
     localsend
     alacritty
+
+    android-studio # For Android lecture
   ];
 
   programs.brave.enable = true;
