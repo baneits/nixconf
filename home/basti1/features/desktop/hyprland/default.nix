@@ -31,7 +31,7 @@
     xwayland.enable = true;
     settings = {
       exec-once = [
-        "swww init"
+        "swww-daemon"
         "udiskie"
         "nm-applet --indicator"
         "waybar"
