@@ -3,7 +3,6 @@ require("conform").setup({
 		lua = { "stylua" },
 		nix = { "alejandra" },
 		rust = { "rustfmt" },
-		tex = { "latexindent" },
 	},
 
 	format_on_save = {

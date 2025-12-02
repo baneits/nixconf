@@ -13,12 +13,10 @@
       nixd
       pyright
       rust-analyzer
-      texlab
 
       # Install code formater here
       stylua # Lua code formater
       alejandra
-      texlivePackages.latexindent
     ];
 
     plugins = with pkgs.vimPlugins; [
@@ -34,7 +32,6 @@
           p.tree-sitter-lua
           p.tree-sitter-python
           p.tree-sitter-rust
-          p.tree-sitter-latex
         ]);
         type = "lua";
         config = "${builtins.readFile ./plugin/treesitter.lua}";
