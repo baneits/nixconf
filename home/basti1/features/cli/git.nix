@@ -1,13 +1,15 @@
 {pkgs, ...}: {
   programs.git = {
     enable = true;
-
-    aliases = {
-      st = "status";
-      lg = "log --oneline --graph --all";
+    settings = {
+      aliases = {
+        st = "status";
+        lg = "log --oneline --graph --all";
+      };
+      user = {
+        name = "Baneits";
+        email = "bastien.d09@laposte.net";
+      };
     };
-
-    userName = "Baneits";
-    userEmail = "bastien.d09@laposte.net";
   };
 }
