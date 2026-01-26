@@ -26,6 +26,8 @@
 
   # Add stuff
   home.packages = with pkgs; [
+    nix-search-cli
+
     thunderbird
     obsidian
 
@@ -34,17 +36,15 @@
     libreoffice
     vlc
 
-    keepassxc
+    tor-browser
 
     blueberry # Bluetooth interface
 
     yt-dlp # For downloading musics
-    easytag # GUI to edit musics metadata
+    # easytag # GUI to edit musics metadata
 
     localsend
     alacritty
-
-    android-studio # For Android lecture
   ];
 
   programs.brave.enable = true;

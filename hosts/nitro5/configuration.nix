@@ -16,7 +16,6 @@
 
     ../common/optional/bluetooth.nix
     #../common/optional/greetd.nix
-    # ../common/optional/mysql.nix # for DataBases lecture
     ../common/optional/pipewire.nix
     ../common/optional/virtualisation.nix
     ../common/optional/wine.nix
