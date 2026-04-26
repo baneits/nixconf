@@ -19,8 +19,6 @@
     ../common/optional/pipewire.nix
     ../common/optional/virtualisation.nix
     ../common/optional/wine.nix
-
-    ./cachix.nix
   ];
 
   # Bootloader.
@@ -88,11 +86,7 @@
     # Both of these are activated and configured via HM
     git
     neovim
-    cachix # TODO: remove cachix after tensorflow is added
   ];
-
-  # For cachix to work
-  # nix.settings.trusted-users = ["root" "basti1"];
 
   services.udisks2.enable = true;
   # automount usb drives
