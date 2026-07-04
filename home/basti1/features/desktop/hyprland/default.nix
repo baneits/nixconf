@@ -29,9 +29,10 @@
   wayland.windowManager.hyprland = {
     enable = true;
     xwayland.enable = true;
+    configType = "hyprlang";
     settings = {
       exec-once = [
-        "swww-daemon"
+        "awww-daemon"
         "udiskie"
         "nm-applet --indicator"
         "waybar"
@@ -114,8 +115,6 @@
       };
 
       dwindle = {
-        pseudotile = true;
-        # preserve_split = true;
       };
       master = {
         new_status = "master";
@@ -138,10 +137,9 @@
 
       misc = {
         focus_on_activate = true;
-        new_window_takes_over_fullscreen = 2;
       };
 
-      windowrulev2 = [
+      window_rule = [
         # Ignore maximize requests from apps
         "suppressevent maximize, class:.*"
 

@@ -36,7 +36,6 @@
         type = "lua";
         config = "${builtins.readFile ./plugin/treesitter.lua}";
       }
-      playground # test treesitter
 
       # ==================================
       # The basics (feel free to disagree)
@@ -102,7 +101,7 @@
       vim-be-good
     ];
 
-    extraLuaConfig = ''
+    initLua = ''
       ${builtins.readFile ./settings.lua}
       ${builtins.readFile ./remap.lua}
     '';

@@ -43,7 +43,6 @@
         "$mainMod,M,exit"
         "$mainMod SHIFT, F, togglefloating"
         "$mainMod, P, pseudo" # dwindle
-        "$mainMod, J, togglesplit" # dwindle
 
         # reload waybar
         "$mainMod SHIFT, w, exec, pkill waybar; waybar" # Can't use && instead of ; in case waybar does not load in the first place

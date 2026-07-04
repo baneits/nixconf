@@ -32,13 +32,13 @@
     obsidian
 
     xdg-utils
-    swww
+    awww
     libreoffice
     vlc
 
     tor-browser
 
-    blueberry # Bluetooth interface
+    blueman # Bluetooth interface
 
     yt-dlp # For downloading musics
     # easytag # GUI to edit musics metadata
