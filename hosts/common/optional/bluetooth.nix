@@ -1,5 +1,5 @@
 {
-  # Bluetooth GUI: blueberry. Declared with home-manager
+  # Bluetooth GUI: blueman. Declared with home-manager
   hardware.bluetooth = {
     enable = true;
     powerOnBoot = false;

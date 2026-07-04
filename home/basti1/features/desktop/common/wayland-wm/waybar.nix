@@ -138,7 +138,7 @@
           tooltip-format-connected = "{device_enumerate}";
           tooltip-format-enumerate-connected = " {device_alias} 󰂄{device_battery_percentage}%";
           tooltip = true;
-          on-click = "blueberry"; # requires blueberry
+          on-click = "blueman-manager"; # requires blueman
         };
         tray = {
           icon-size = 20;
